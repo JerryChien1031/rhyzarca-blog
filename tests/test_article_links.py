@@ -1,4 +1,5 @@
 """Verify link behavior in published HTML, before any Blogger theme script runs."""
+import json
 import sys
 import tempfile
 import unittest
@@ -11,6 +12,21 @@ from markdown_parser import parse_and_convert
 
 
 class ArticleLinksTest(unittest.TestCase):
+    def test_embedded_catalog_preserves_punctuation_through_blogger(self):
+        title = "中文 × AI – Civilization’s 🧪 & </script> &#215;"
+        edition = {'title': title, 'description': '摘要', 'url': 'https://blog.rhyzarca.com/p/example.html'}
+        catalog = [{'id': '1', 'zh': edition, 'en': edition}]
+        with tempfile.TemporaryDirectory() as directory:
+            article = Path(directory) / '_posts' / 'article.md'
+            article.parent.mkdir()
+            article.write_text("---\nblogger_post_id: '1'\n---\nExample", encoding='utf-8')
+            _, html = parse_and_convert(article, catalog)
+        script = BeautifulSoup(html, 'html.parser').select_one('script[data-rz-catalog]')
+        data = script.string
+        self.assertTrue(data.isascii())
+        self.assertNotRegex(data, '[<>&]')
+        self.assertEqual(json.loads(data), catalog)
+
     def test_article_references_follow_the_reading_language_in_published_html(self):
         origin = 'https://blog.rhyzarca.com'
 

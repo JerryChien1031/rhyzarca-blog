@@ -129,7 +129,13 @@ body {
 }
 
 /* 7. 頂部分類導覽列 */
-#rhyzarca-nav {
+#rhyzarca-nav[hidden],
+[data-rz-english-menu][hidden] {
+    display: none;
+}
+
+#rhyzarca-nav,
+nav[data-rz-english-menu] {
     background: #ffffff;
     border-bottom: 1px solid #e2e8f0;
     padding: 0.75rem 1rem;
@@ -146,7 +152,8 @@ body {
     box-sizing: border-box;
 }
 
-#rhyzarca-nav .nav-link {
+#rhyzarca-nav .nav-link,
+nav[data-rz-english-menu] a {
     font-size: 0.95rem;
     font-weight: 500;
     color: #475569;
@@ -156,9 +163,24 @@ body {
     transition: all 0.2s ease;
 }
 
-#rhyzarca-nav .nav-link:hover {
+#rhyzarca-nav .nav-link:hover,
+nav[data-rz-english-menu] a:hover,
+nav[data-rz-english-menu] a:focus-visible {
     color: #0f172a;
     background-color: #f1f5f9;
+}
+
+[data-rz-english-list] > article > h3 a,
+[data-rz-english-list] > nav a {
+    color: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+    [data-rz-list-language],
+    [data-rz-english-list] {
+        padding-inline: 1rem;
+        box-sizing: border-box;
+    }
 }
 
 /* 8. 全站頁尾版權 (Footer) */

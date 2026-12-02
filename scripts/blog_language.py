@@ -183,8 +183,7 @@ def add_navigation(soup, meta, catalog):
 
 def catalog_script(soup, catalog):
     script = soup.new_tag('script', attrs={'type': 'application/json', 'data-rz-catalog': ''})
-    data = json.dumps(catalog, ensure_ascii=False, separators=(',', ':'))
-    # Script data uses raw HTML text; a literal </script> would terminate it.
-    script.string = (data.replace('&', r'\u0026').replace('<', r'\u003c').replace('>', r'\u003e')
-                     .replace('\u2028', r'\u2028').replace('\u2029', r'\u2029'))
+    # Blogger converts non-ASCII punctuation to HTML entities even in raw script text.
+    data = json.dumps(catalog, ensure_ascii=True, separators=(',', ':'))
+    script.string = data.replace('&', r'\u0026').replace('<', r'\u003c').replace('>', r'\u003e')
     return script
