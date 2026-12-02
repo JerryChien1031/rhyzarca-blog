@@ -9,12 +9,21 @@
 5. 每次增加配對，先等 Blogger 身分回寫，再執行 `python scripts/blogger_language_head.py <包含列表程式的完整 Git commit SHA>`。在 Blogger「主題 → 編輯 HTML」用輸出取代原有 `BEGIN Rhyzarca bilingual head` 至 `END Rhyzarca bilingual head` 區段。程式會產生桌機及手機共用的列表入口，以及搜尋引擎直接讀取得到的各篇雙向 `hreflang`。Blogger 的 `all-head-content` 負責各頁自己的 canonical。
 6. 正式站驗收時，從中文 A 開啟 B，在 B 的某一節切換英文，核對同一節、上一頁、重新整理和英文相鄰文章。首頁、分類及分頁檢查選定語言的文章 ID 順序及唯一性。每個中英文網址另核對原始 HTML 的 canonical 和兩個語言連結。
 
-## 2026-12-02 正式文章清冊
+曾經發布又退回草稿的中文 Post 應沿用原 ID。先核對 Blogger 草稿狀態與原永久網址，從原 Post 發布後確認狀態為 `LIVE`，再用該 ID 配對英文 Page。已取得的英文 Page ID 與網址應一併保存，供後續修訂使用。
 
-共 13 篇。每列是一篇中文 Post 及其英文 Page，依 Blogger 發表時間由新到舊排列。同一天的 8 篇亦依原始發表時間排序。
+## 讀者如何找文章與章節
+
+首次開啟首頁預設顯示繁體中文，之後可沿用瀏覽器記住的語言。指定語言的首頁連結可直接開啟相應版本。桌機英文首頁可直接閱讀全文與封面；手機首頁列出標題與摘要，點進單篇即可看圖與全文。[繁體中文首頁](https://blog.rhyzarca.com/?lang=zh-TW) · [English home](https://blog.rhyzarca.com/?lang=en)
+
+文章內的「繁體中文／English」切換會盡量對齊閱讀章節。要用章節目錄，可直接打開單篇永久網址；含兩個以上主章標題（H2）的文章會在第一個主章前列出連結。兩版章節順序須一致，才方便讀者來回對照。目錄的標題層級、切換後重新顯示的方式及驗稿範例見[文章結構與圖片契約](blog-article-contract.md)。
+
+## 2026-12-03 正式文章清冊
+
+共 14 篇，每列是一篇中文 Post 及其英文 Page。以下依 Blogger 實際發表時間由新到舊排列；同日發布時亦按時間排序。
 
 | 發表日期（台北） | 中文 Post | 英文 Page | 中文 Post ID | 英文 Page ID |
 |---|---|---|---|---|
+| 2026-12-03 | [機器詮釋學（Machine Hermeneutics）與特斯拉心像平台——人如何讀懂機器的發現，AI 又如何從人的追問中學會設計下一場實驗？](https://blog.rhyzarca.com/2026/12/tesla-mental-lab.html) | [Machine Hermeneutics and the Tesla Mental Lab: How Do We Make Sense of a Machine’s Discovery, and How Do Our Questions Teach AI to Design Its Next Experiment?](https://blog.rhyzarca.com/p/tesla-mental-lab-en.html) | `747676829520766487` | `4794822378335343071` |
 | 2026-11-28 | [人腦 AI 化 × AI 人腦化：從 Google RSI 到 Rhyzarca 的認知共演化](https://blog.rhyzarca.com/2026/11/human-ai-cognitive-coevolution.html) | [Human Minds Grow More Like AI, and AI More Like Human Minds: Cognitive Coevolution from Google RSI to Rhyzarca](https://blog.rhyzarca.com/p/human-ai-cognitive-coevolution-en.html) | `4935268400292180031` | `4340598563809313548` |
 | 2026-11-13 | [從行政痛點到互動世界：當 AI 的想像力遇上真實需求](https://blog.rhyzarca.com/2026/11/two-ai-projects-human-judgment.html) | [From Invoice Reviews to Interactive Worlds: What Two AI Projects Taught Us About Human Judgment](https://blog.rhyzarca.com/p/two-ai-projects-human-judgment-en.html) | `4357768617267032194` | `3065096854846916044` |
 | 2026-11-06 | [從未知開始：當 AI 自行組織專業、擴充工具，與人類共同長出需求](https://blog.rhyzarca.com/2026/11/human-ai-mutual-growth.html) | [Starting from the Unknown: How AI Organizes Expertise, Extends Its Tools, and Works Out Requirements with People](https://blog.rhyzarca.com/p/human-ai-mutual-growth-en.html) | `4612228034531880686` | `1038612441521002774` |
@@ -29,8 +38,9 @@
 | 2026-09-02 | [聰明 vs. 見識：當 Gemini Notebook 賦予 AI 專家資歷，選項始於認知、決策來自天賦](https://blog.rhyzarca.com/2026/09/vs-gemini-notebook-ai_0285988393.html) | [Intelligence vs. Insight: Gemini Notebook Can Give AI an Expert’s Experience, but the Options You See and the Decisions You Make Are Yours](https://blog.rhyzarca.com/p/intelligence-vs-insight-en.html) | `1417675867966245296` | `6625970636474787761` |
 | 2026-09-02 | [當 AGI 無所不能，該如何提供適合你的引導與協助？—— Rhyzarca 的價值與起源](https://blog.rhyzarca.com/2026/09/agi-rhyzarca_01235952759.html) | [When AGI Can Do Anything, How Can It Offer Guidance That Fits You? The Value and Origins of Rhyzarca](https://blog.rhyzarca.com/p/rhyzarca-origin-and-value-en.html) | `616199098406382361` | `8230229463543043343` |
 
-首頁和分類起初顯示中文。選 English 後，首頁 13 篇依序分為 7、6 篇，Insights 有 11 篇、Practice 有 2 篇。Embodied 與 Speculations 於盤點日均為 0 篇。中文列表沿用 Blogger 原生文章版面，上一頁與下一頁從實際發表時間計算至秒，以涵蓋同分鐘刊出的文章。四個獨立功能頁另行維護。
+英文首頁兩頁各 7 篇。心得記錄 11 篇、實作探索 2 篇、生活體驗 0 篇、科學思辨 1 篇。中文列表沿用 Blogger 原生版面，分頁依實際發表時間計算至秒。四個獨立功能頁另行維護。
 
-當次驗收逐頁核對 26 個正式網址。原始中文 Post ID、網址及公開時間均與發布前的 feed 相符。桌機與行動版均驗證由 A 進入 B、同篇切換、返回、重新整理及繼續閱讀英文相鄰文章。原始來源中另有一篇〈認知總帳〉，其舊 Post ID `5543664938342122398` 在 Blogger 回傳 404，因此單列於同步紀錄。
+## 盤點與發布紀錄
 
-[正式首頁](https://blog.rhyzarca.com/) · [英文列表](https://blog.rhyzarca.com/?lang=en) · [正式同步紀錄](https://github.com/JerryChien1031/rhyzarca-blog/actions/runs/46840718872)
+- **2026-12-03**　新增〈機器詮釋學與特斯拉心像平台〉後，逐頁核對 14 組、28 個正式網址。各頁均可開啟，原始 HTML 有指向自己的 canonical 及中英文兩個 `hreflang` 連結。新文與 11 月 28 日上一篇的相鄰文章連結對應各自語言。當次同步中，〈認知總帳〉的舊 Blogger ID 回傳 404；該歷史來源未列入公開清冊。[12 月 3 日發布紀錄](https://github.com/JerryChien1031/rhyzarca-blog/actions/runs/46945158202)
+- **2026-12-02**　當時共 13 組，英文首頁分為 7 篇與 6 篇。逐頁核對 26 個網址及中文 Post 的發表時間，並在桌機與手機驗證同篇切換、返回、重新整理及相鄰文章導覽。[12 月 2 日同步紀錄](https://github.com/JerryChien1031/rhyzarca-blog/actions/runs/46840718872)

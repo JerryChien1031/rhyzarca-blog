@@ -39,7 +39,7 @@ image: /assets/images/posts/2026-11-06-example-title_1.png
 
 固定必填：`blogger_permalink_slug`（38 字以內小寫英文短句，作為 Blogger 真實 URL 的必要驗收值）。發布器先以此英文標題建立新 Post、立即保存真實 ID／URL，再更新中文顯示標題並核對 URL；不可憑 GitHub 文章檔名推定公開 URL。更改已發布舊文永久連結需獨立遷移，保留舊 Post ID 供核對，不可直接移除 ID 或重複發布。**API 未提供正式的 customPermalink 欄位，不能宣稱直接 patch 中文標題可修正既有 URL。**
 
-固定必填：layout: post；非空 title、date（含 +0800，日期與檔名前十碼一致）、categories、tags、description、image。摘要建議 120 字內。分類按文章主題設定，不強制所有文章同分類。新草稿不得有未經實際發佈的 blogger_post_id。
+中文新稿需填 `layout: post`、`title`、`date`、`categories`、`tags`、`description` 與 `image`。日期含 +0800，並與檔名前十碼一致。摘要建議在 120 個中文字內，檢查器上限為 180 字元。分類依文章主題設定。從未發布的新稿省略 `blogger_post_id`；曾經發布又退回草稿的文章保留原 ID，重新上線時依[雙語發文流程](bilingual-articles.md)核對原永久網址。
 
 文章中的站內延伸閱讀、章節與語言切換沿用原分頁。站外網頁連結（含引用、參考資料及外部作品）在新分頁開啟。中英文共用發布轉換器處理這項規則，撰稿時使用一般 Markdown 連結即可。
 
@@ -59,13 +59,27 @@ image: /assets/images/posts/2026-11-06-example-title_1.png
 
 ---
 
-### 一、文章第一章
+## 一、文章第一章
+
+第一章正文。
+
+## 二、文章第二章
+
+第二章正文。
 ~~~
+
+### 章節與「本文目錄」
+
+希望讀者能按章節跳讀的長文，主章用 `##`（H2），章內小節用 `###`（H3）。直接開啟 Blogger 單篇頁時，主題會檢查第一個正文區塊；有兩個以上 H2，便在第一個 H2 前依序建立「📑 本文目錄」。連結文字取自主章標題。作者只需寫章節標題，不必另貼一份手動目錄。只有 H3 的舊文可沿用原層級。
+
+〈機器詮釋學與特斯拉心像平台〉有六個 H2，所以兩版單篇頁的目錄都有六項。第三節的四幕用引文框、RSI 論述用 H3，讀者從第三節的目錄連結即可進入整段故事。驗稿時分別直接開啟兩個永久網址，點選目錄項目並核對落點。英文版目前也顯示中文目錄標題；若在正文內切換語言後需要再次使用目錄，重新載入該版即可。[繁體中文範例](https://blog.rhyzarca.com/2026/12/tesla-mental-lab.html) · [英文範例](https://blog.rhyzarca.com/p/tesla-mental-lab-en.html)
+
+### 圖片與圖說
 
 - 首圖一定是正文第一個內容元素；有非空 Alt Text、緊接的圖說；Front Matter 的 image 與此圖路徑逐字相同。
 - 圖片存放於 assets/images/posts/，新文章使用與 Markdown 檔名相同的 YYYY-MM-DD-slug 前綴，加 _1（首圖）、_2、_3 等編號。可用 JPG、PNG、WebP，或安全且不含外部腳本的原創 SVG。**不可引用尚未存在的圖片。**
 - 長文沿用既有多數文章的兩處敘事位置：**開頭封面**與**接近結語的收束圖**。技術文章可以在中間插入任意必要的架構圖、實測圖；不為了湊圖數添加無意義圖片。每一張圖均要 Alt Text 與圖說。
-- **美術風格由 AI 依文章自由決定**：寫實、電影感、抽象、科幻、資訊圖、極簡皆可；不強制黑金、配色、構圖或固定模板。封面建議 16:9、1200×675 以上，並兼顧大小、對比與手機可讀性。
+- 封面可用寫實影像、插畫或資訊圖等形式。中文新稿的圖片檢查要求封面至少 1200×675、長寬比接近 16:9，每張圖片最多 200 KiB。正文超過 5,000 字元時，至少放兩張圖，最後一張置於正文後半段。英文版沿用原圖與檔名，翻譯替代文字及圖說。
 - 已有有效圖片優先沿用；格式修正不代表授權重製。新圖須有使用權並符合文章主題。沒有產圖能力時，保留 Draft 並明示缺口，不能以無效路徑充數。
 - 既有 scripts/markdown_parser.py 會將 /assets/images/ 轉成 jsDelivr CDN 網址；上傳前須檢查原檔存在、實際 Markdown/Blogger HTML 可正確顯示。SVG 更需額外核對 CDN MIME 與正式平台顯示，不能只憑文字檔存在就宣稱驗證成功。
 
@@ -73,12 +87,12 @@ image: /assets/images/posts/2026-11-06-example-title_1.png
 
 新增 scripts/check_blog_article_contract.py 與 .github/workflows/blog-article-contract.yml，針對新日期文章的 PR 做**自動檢查**：Front Matter、圖片 metadata、首圖位置／圖說／Alt Text、文件存在、命名、封面比例、TL;DR、長文收束圖等。
 
-此檢查不決定文章深度、思想風格或視覺美感；它也不等同 Blogger 真實發布。正式轉換與手機、桌面預覽依 docs/codex-workflow.md，且應使用既有 parse_and_convert()；編輯、Commit、Push、合併及正式 Blogger 同步需要分別核對授權。
+檢查器驗證 `_posts/` 下的中文新稿。兩版正文都使用 `parse_and_convert()` 轉換；另以實際頁面核對英文章節、圖片、目錄及語言切換。桌面與手機的發布驗收見[專案執行與驗收規則](codex-workflow.md)。
 
 ## 5. 未來 AI Agent 的標準工作順序
 
 1. 先讀 AGENTS.md、docs/codex-workflow.md、README.md **與本契約**；比對至少三篇同類文章、assets/images/posts/ 及最新發布流程。
-2. 依當篇需求生成 Front Matter 和原創封面（文風、畫風自由），放到正確位置，必要時補充結語收束圖。
+2. 填妥 Front Matter，優先採用作者提供或專案內已有的合適圖片。依內文安排首圖、圖說與收束圖。
 3. 依本契約檢查所有固定欄位，對照實際存在的圖片，執行新文章檢查程式，再用既有轉換器驗收。
 4. 如果是 Draft PR，保持在獨立分支；不得誤觸 main 的 Blogger 同步。首次正式發布後才由 Blogger API 取得真實 post ID。
 5. 每篇文章的中文 Post 與英文 Page 以 Blogger 核發的中文 Post ID 配對。英譯、同篇切換、列表與增修流程見[雙語發文與正式文章清冊](bilingual-articles.md)。

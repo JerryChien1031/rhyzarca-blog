@@ -6,6 +6,7 @@ permalink: /categories/
 <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
 <h1>文章分類總覽</h1>
 <p>依文章主要目的尋找內容；有完整交集的文章可出現在多個入口。完成程度不由分類名稱保證，請以正文說明為準。</p>
+<p>這裡按分類列出 GitHub 保存的中文原稿，包含部分歷史文章。要閱讀 Blogger 已公開的中英文版本，請前往<a href="https://blog.rhyzarca.com/?lang=zh-TW">繁體中文首頁</a>或 <a href="https://blog.rhyzarca.com/?lang=en" lang="en">English home</a>。</p>
 <nav aria-label="文章分類" style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem;">
 {% for category in site.data.blog_categories %}
   <a class="post-category-tag" href="#{{ category.id }}">{{ category.name }}</a>

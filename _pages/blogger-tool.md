@@ -8,7 +8,7 @@ title: Rhyzarca Blogger 同步工具
 
 # Rhyzarca Blogger 同步工具
 
-最後更新：2026-10-22。
+最後更新於 2026-12-03。
 
 Rhyzarca Blogger 同步工具是 Jerry Chien 自用的文章發布工具，用來把個人 GitHub Repository 中的 Markdown 文章與固定頁面，轉換成 HTML 後同步到本人有權管理的 Blogger。它讓文章原始檔、圖片與版本紀錄能保存在 GitHub，再由 Blogger 提供公開閱讀頁面。
 
@@ -18,7 +18,7 @@ Rhyzarca Blogger 同步工具是 Jerry Chien 自用的文章發布工具，用�
 
 操作者先在 Google 官方授權頁面登入，授予工具存取 Blogger 的權限。工具取得授權憑證後，能在本機或 GitHub Actions 執行，不必每次同步都重新登入。Google 密碼由 Google 處理，工具不要求操作者把密碼填入 Repository 或同步腳本。
 
-同步時，工具讀取指定 Repository 的 Markdown 內容，產生文章標題、HTML、標籤與分類，再向指定 Blogger 網誌建立或更新文章。固定頁面則會先比對已有的 Page 身分，避免在找不到或無法確定對應頁面時直接覆寫其他內容。成功回應所提供的文章或頁面識別碼，以及固定頁面的實際網址，會寫回來源檔案，供下次同步使用。
+中文原稿發布為 Blogger 文章（Post），英文全文與〈關於我〉等固定頁面發布為 Blogger 頁面（Page）。工具把 Markdown 轉成 HTML，為中文文章設定標籤與分類，並用中文 Post ID 配對英譯。固定頁面更新前會先比對身分；取得 Blogger 回傳的識別碼與實際網址後，才把配對寫入兩版的語言切換與相鄰文章連結。讀者可以用自己選擇的語言繼續閱讀。[繁體中文首頁](https://blog.rhyzarca.com/?lang=zh-TW) · [English home](https://blog.rhyzarca.com/?lang=en)
 
 目前 GitHub Actions 設定會在 `main` 分支上符合條件的文章、固定頁面、程式或資產變更後啟動同步，也提供手動執行入口。因此，合併或 Push 這些變更可能直接建立或修改公開內容，不等同於只儲存草稿。
 

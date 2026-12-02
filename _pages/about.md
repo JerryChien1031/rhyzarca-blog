@@ -33,7 +33,9 @@ Rhyzarca 是以人的長期狀態為核心的認知系統架構。它將 AI 視�
 
 當新的經驗或證據改變了判斷，我會留下修訂的理由，讓自己與讀者都能回頭看見思考如何演進。
 
+在〈機器詮釋學與特斯拉心像平台〉裡，我讓一位工程師三次問出同一句話。兩支探針的讀值同時符合兩種解釋時，他還能做哪一次量測？如果你對這個問題感興趣，可以直接打開中文版或英文版，從目錄跳到第三節，看一場遊戲和一道數學反例如何改變下一次實驗。[中文全文](https://blog.rhyzarca.com/2026/12/tesla-mental-lab.html) · [English edition](https://blog.rhyzarca.com/p/tesla-mental-lab-en.html)
+
 ## 找到我
 
 - [GitHub：Rhyzarca Blog 原始碼](https://github.com/JerryChien1031/rhyzarca-blog)
-- [Rhyzarca Blog](https://blog.rhyzarca.com/)
+- [Rhyzarca Blog 繁體中文首頁](https://blog.rhyzarca.com/?lang=zh-TW) · [English home](https://blog.rhyzarca.com/?lang=en)

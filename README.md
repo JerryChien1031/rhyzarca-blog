@@ -1,7 +1,11 @@
-# Rhyzarca Blog (`blog.rhyzarca.com`)[cite: 1]
+# Rhyzarca Blog
 
 > **The Sovereign Epistemic State Layer in the AGI Era**  
 > 當 AGI 無所不能，決策與引導的根本價值不在於模型多聰明，而在於對使用者**環境約束**、**價值觀取捨**與**歷時性認知軌跡**的主權對齊。
+
+這裡記錄 Jerry Chien 的研究筆記、工程實驗與生活觀察。每篇文章都可以從繁體中文或英文入口閱讀。想了解作者為什麼保存判斷與修訂的過程，可以從〈關於我〉讀起。[繁體中文首頁](https://blog.rhyzarca.com/?lang=zh-TW) · [English](https://blog.rhyzarca.com/?lang=en) · [關於我](https://blog.rhyzarca.com/p/about.html)
+
+〈機器詮釋學與特斯拉心像平台〉從一個量測難題談起：兩支探針給出相同讀值時，下一次實驗該怎麼做？直接打開任一語言的文章，可從首個主標題前的「本文目錄」跳到六個章節。完整文章清冊列有各篇的中英文永久網址。[中文全文](https://blog.rhyzarca.com/2026/12/tesla-mental-lab.html) · [English edition](https://blog.rhyzarca.com/p/tesla-mental-lab-en.html) · [雙語文章清冊](docs/bilingual-articles.md)
 
 ---
 
@@ -42,36 +46,28 @@
 
 ---
 
-## 🛠️ 本地開發與建置 (Local Development)
+## 正式網站與本機驗稿
 
-本專案基於 Jekyll 靜態網站產生器建置，並透過 GitHub Pages 自動部署。
+GitHub 保存 Markdown、圖片與修訂紀錄。正式閱讀站由 Blogger 提供，中文原文以 Post 發布，英文全文以 Page 發布，兩版用同一個中文 Post ID 配對。GitHub Pages 另提供靜態頁面與文章嵌入的互動作品。專案裡的 Jekyll 首頁與分類頁使用自己的版型。
 
-### 1. 環境需求
-* Ruby (>= 3.1.0)
-* Bundler
-* Git
+本機可用正式的 Blogger 轉換器檢查新文章。下例需要 Git、Python 與列出的轉換相依套件，在儲存庫根目錄執行檢查即可，不需 Blogger 憑證。
 
-### 2. 本地啟動步驟
 ```bash
-# 複製儲存庫
-git clone [https://github.com/jerrychien1031/rhyzarca-blog.git](https://github.com/jerrychien1031/rhyzarca-blog.git)
+git clone https://github.com/JerryChien1031/rhyzarca-blog.git
 cd rhyzarca-blog
-
-# 安裝相依套件
-bundle install
-
-# 啟動本地開發伺服器
-bundle exec jekyll serve --livereload
+python -m pip install python-frontmatter Markdown beautifulsoup4 Pillow PyYAML
+python scripts/check_blog_article_contract.py --verify-conversion _posts/2026-12-03-machine-hermeneutics-tesla-mental-lab.md
 ```
-瀏覽器開啟 `http://localhost:4000` 即可預覽。
+
+這項檢查可核對欄位、圖片與轉換後的 HTML。章節目錄由 Blogger 主題在瀏覽器中建立，須開啟實際文章頁，點選章節連結驗收。[文章結構與圖片契約](docs/blog-article-contract.md)
 
 ---
 
 ## ✍️ 文章發布規範 (Writing Guidelines)
 
-**新文章必讀：[Blog 文章結構與圖片契約](docs/blog-article-contract.md)**。2026-11-06 起的新文章必須包含標準 Front Matter（含 `image` 首圖路徑），在正文最前面放置實際存在的首圖與圖說，再接 TL;DR。圖片的**位置、來源與命名固定；風格不固定**。長文另建議在靠近結語處加入收束圖。Draft **不可編造 `blogger_post_id`**；正式發布成功後，既有 Blogger 同步流程才會回寫真實文章 ID。獨立 PR 的 GitHub Actions 檢查缺漏，不能取代最終顯示與發布驗收。
+自 2026-11-06 起，中文新稿在 Front Matter 的 `image` 填入首圖路徑，正文依序放置同一張首圖、圖說與 TL;DR。超過 5,000 字元的正文還需要一張位於後半段的收束圖。首度發布時，同步流程會保存 Blogger 核發的文章 ID。完整欄位、圖片規格與正式頁面驗收方式見[文章結構與圖片契約](docs/blog-article-contract.md)。
 
-新增文章請於 `_posts/` 目錄下建立檔案，檔名格式遵循 `YYYY-MM-DD-title.md`。
+待審草稿可放在 `_drafts/`。正式中文稿放在 `_posts/YYYY-MM-DD-title.md`，英文稿放在 `_pages/`；翻譯欄位、配對與導覽的維護方式見[雙語發文說明](docs/bilingual-articles.md)。
 
 文章分類依正文的**主要目的**決定，完整定義與逐篇對照見 [分類範圍與判斷規則](docs/blog-taxonomy.md)。`practice` 對外顯示「實作探索」：具體目標的可行性討論、設計、個人小品、團隊合作、單元測試、除錯、教學及未完成或失敗的嘗試皆可收錄；不要求已有成品。心得與觀點保留 `insights`。不得只因提到 AI、架構或程式就歸為實作，也不因第一人稱或尚在規劃而排除。先定主要入口，另一分類須有完整內容支撐；不用為合作方式、完成階段或專案名稱增加主分類。實作探索的正式分類代碼為 `practice`；`architecture`、`Architecture`、`build-log` 僅保留為舊網址別名，不另開第五類。
 
@@ -100,9 +96,13 @@ image: /assets/images/posts/YYYY-MM-DD-title_1.png
 
 ---
 
-### 一、 核心問題與背景
+## 一、核心問題與背景
 
 正文內容...
+
+## 二、觀察與證據
+
+說明哪些結果支持或改變了原先的判斷。
 
 ---
 
@@ -119,16 +119,16 @@ image: /assets/images/posts/YYYY-MM-DD-title_1.png
 
 ```text
 .
-├── CNAME                  # 自訂網域設定 (blog.rhyzarca.com)
-├── README.md              # 專案說明與認識論宣言
-├── _config.yml            # Jekyll 全域設定檔
-├── _layouts/              # 頁面模板 (post.html, default.html)
-├── _posts/                # 歷時性文章分錄 (Markdown)
-├── assets/
-│   └── css/
-│       └── custom.css     # 自訂樣式表 (排版與主題優化)
-├── categories.md          # 分類彙整導覽頁
-└── index.html             # 部落格首頁
+├── _posts/                # 中文文章來源
+├── _pages/                # 英文全文與「關於我」等固定頁面
+├── _data/blog_categories.json  # 四種主分類的名稱與定義
+├── assets/                # 文章圖片、互動作品、樣式與閱讀介面腳本
+├── scripts/               # Markdown 轉換、文章檢查與 Blogger 同步
+├── .github/workflows/     # PR 檢查與正式同步流程
+├── docs/                  # 發文規範、雙語清冊與分類規則
+├── _config.yml            # Jekyll 設定
+├── categories.md          # Jekyll 分類頁
+└── index.html             # Jekyll 首頁
 ```
 
 ---
@@ -136,4 +136,4 @@ image: /assets/images/posts/YYYY-MM-DD-title_1.png
 ## 📜 授權與宣言 (License)
 
 * **文字內容與思維分錄**：採用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 授權。
-* **原始碼與架構腳本**：採用 [MIT License](LICENSE) 開源發布。
+* **原始碼與架構腳本**：採用 [MIT License](https://opensource.org/license/mit) 開源發布。
