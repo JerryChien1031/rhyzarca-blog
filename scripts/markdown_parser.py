@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import frontmatter
 import markdown
 from bs4 import BeautifulSoup
@@ -39,6 +40,20 @@ def parse_and_convert(filepath):
         if src and src.startswith('/assets/images/'):
             # 將本地相對路徑替換為 jsDelivr CDN 絕對路徑
             img['src'] = f"{CDN_BASE_URL}{src}"
+
+    # An edition links only to the verified translation of this Blogger post.
+    edition = soup.select_one('nav[data-rz-article][data-rz-lang]')
+    if edition:
+        self_url = metadata.get('blogger_page_url') or metadata.get('blogger_post_url')
+        if self_url:
+            edition['data-rz-self'] = self_url
+        localized = soup.new_tag('div', lang=edition['data-rz-lang'])
+        for element in list(soup.contents):
+            localized.append(element.extract())
+        soup.append(localized)
+        reader = soup.new_tag('script', attrs={'data-rz-edition-reader': ''})
+        reader.string = (Path(__file__).resolve().parents[1] / 'assets/js/article-language.js').read_text(encoding='utf-8')
+        soup.append(reader)
 
     # 分類隨正式 HTML 發布，避免讀者仍使用快取七天的舊版 theme JS。
     # 同一首頁可能顯示多篇文章；runtime 有版本鎖與冪等更新，不重複導覽。

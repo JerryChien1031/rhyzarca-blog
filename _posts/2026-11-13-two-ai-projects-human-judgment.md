@@ -26,6 +26,8 @@ permalink: "/insights/2026/11/13/two-ai-projects-human-judgment/"
 >
 > 文中的三份 HTML 是 Life World「作品」功能的匯出成品，不是使用者自行撰寫的遊戲，也不是產品本身。
 
+<nav data-rz-article="4357768617267032194" data-rz-lang="zh-TW" data-rz-title="從行政痛點到互動世界：當 AI 的想像力遇上真實需求" data-rz-self="https://blog.rhyzarca.com/2026/11/two-ai-projects-human-judgment.html" aria-label="文章語言" style="position:sticky;top:0;z-index:3;background:#fff;padding:.45rem .7rem;border:1px solid #d7e0df;border-radius:.4rem;width:fit-content;max-width:100%;"><strong lang="zh-TW" aria-current="true">繁體中文</strong> · <a hreflang="en" lang="en" href="https://blog.rhyzarca.com/p/two-ai-projects-human-judgment-en.html">English</a></nav>
+
 ---
 
 ### 一、兩個 AI 專案的起點，其實都不是 AI
