@@ -108,20 +108,21 @@
 
     // Translate only the theme's own text nodes. Blogger embeds links, counts
     // and form controls beside these labels, and they must survive a round trip.
+    // Escape punctuation that Blogger rewrites as HTML entities in script text.
     function listChrome() {
-        const brand = "Rhyzarca Blog - 認知、價值觀、選擇變化的記錄";
-        const englishBrand = "Rhyzarca Blog — A Record of Changing Ideas, Values, and Choices";
+        const brand = "Rhyzarca Blog - 認知\u3001價值觀\u3001選擇變化的記錄";
+        const englishBrand = "Rhyzarca Blog \u2014 A Record of Changing Ideas, Values, and Choices";
         const labels = new Map(Object.entries({
             [brand]: englishBrand, "搜尋此網誌": "Search this blog", "關於我": "About me",
             "關於 Jerry Chien": "About Jerry Chien", "舉報濫用": "Report abuse",
             "標籤": "Labels", "網誌封存": "Blog archive", "精選文章": "Featured post",
-            "熱門文章": "Popular posts", "首頁": "Home", "(移至…)": "(Go to…)",
+            "熱門文章": "Popular posts", "首頁": "Home", "(移至\u2026)": "(Go to\u2026)",
             "查看網絡版本": "View desktop version", "查看流動版": "View mobile version",
-            "訂閱：": "Subscribe to: ", "文章 (Atom)": "Posts (Atom)", "返回首頁": "Back to home",
+            "訂閱\uff1a": "Subscribe to: ", "文章 (Atom)": "Posts (Atom)", "返回首頁": "Back to home",
             "GitHub 原始碼": "Source on GitHub", "Atom RSS 訂閱": "Subscribe to the Atom feed",
             "本站文章思想與分錄依據": "Ideas and entries on this blog are licensed under ",
-            "條款釋出。": ".",
-            "所有認知軌跡皆具備確定性版本溯源與主權防禦邊界。":
+            "條款釋出\u3002": ".",
+            "所有認知軌跡皆具備確定性版本溯源與主權防禦邊界\u3002":
                 "Each record of how an idea developed can be traced to a specific version and has defined boundaries of control.",
         }));
         const month = new Intl.DateTimeFormat("en", { month: "long", timeZone: "UTC" });
@@ -144,7 +145,7 @@
                 if (date && +date[1] >= 1 && +date[1] <= 12) {
                     translated = month.format(Date.UTC(+date[2], +date[1] - 1)) + " " + date[2];
                 }
-                if (region.matches(".profile-textblock") && source.startsWith("Jerry Chien｜AI系統架構師")) {
+                if (region.matches(".profile-textblock") && source.startsWith("Jerry Chien\uff5cAI系統架構師")) {
                     translated = "Jerry Chien is an AI systems architect who studies the Sovereign State Layer for individuals " +
                         "and how people and AI can share governance. As computing power becomes a commodity and models change " +
                         "rapidly, he argues that human judgment draws its value from real-world constraints, the weight people " +
@@ -484,7 +485,7 @@
                 outer.className = "mobile-post-outer";
                 heading.className = "mobile-index-title entry-title";
                 heading.textContent = row.en.title;
-                const arrow = el("div", "›");
+                const arrow = el("div", "\u203a");
                 arrow.className = "mobile-index-arrow";
                 arrow.setAttribute("aria-hidden", "true");
                 const contents = el("div");
@@ -588,7 +589,7 @@
             if (doc.getElementById("comments")) {
                 const comments = el("a", "Comments");
                 comments.href = row.en.url + "#comments";
-                line.append(" · ", comments);
+                line.append(" \u00b7 ", comments);
             }
             const shares = { email: "Email", blog: "BlogThis!", twitter: "X", facebook: "Facebook", pinterest: "Pinterest" };
             for (const source of post?.querySelectorAll(".post-footer a.share-button[href]") || []) {
@@ -601,7 +602,7 @@
                 share.target = "_blank";
                 share.rel = "noopener noreferrer";
                 share.setAttribute("aria-label", "Share via " + shares[target]);
-                line.append(" · ", share);
+                line.append(" \u00b7 ", share);
             }
             footer.append(line);
             if (row.labels.length) {
