@@ -170,9 +170,38 @@ nav[data-rz-english-menu] a:focus-visible {
     background-color: #f1f5f9;
 }
 
+[data-rz-english-list] > article {
+    display: flex;
+    flex-direction: column;
+}
+
+[data-rz-english-list] > article > time {
+    order: -1;
+    font-size: 0.875rem;
+    color: #475569;
+}
+
+[data-rz-english-list] > article > h3 {
+    margin: 0.45rem 0 0.55rem;
+    font: 700 1.25rem/1.4 'Trebuchet MS', Trebuchet, sans-serif;
+}
+
 [data-rz-english-list] > article > h3 a,
 [data-rz-english-list] > nav a {
-    color: #1d4ed8;
+    color: #0f172a;
+}
+
+[data-rz-english-list] > article > h3 a:hover,
+[data-rz-english-list] > article > h3 a:focus-visible,
+[data-rz-english-list] > nav a {
+    text-decoration: underline;
+}
+
+[data-rz-english-list] > article > p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #334155;
 }
 
 @media (max-width: 600px) {
