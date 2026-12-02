@@ -77,5 +77,6 @@ image: /assets/images/posts/2026-11-06-example-title_1.png
 2. 依當篇需求生成 Front Matter 和原創封面（文風、畫風自由），放到正確位置，必要時補充結語收束圖。
 3. 依本契約檢查所有固定欄位，對照實際存在的圖片，執行新文章檢查程式，再用既有轉換器驗收。
 4. 如果是 Draft PR，保持在獨立分支；不得誤觸 main 的 Blogger 同步。首次正式發布後才由 Blogger API 取得真實 post ID。
+5. 每篇文章的中文 Post 與英文 Page 以 Blogger 核發的中文 Post ID 配對。英譯、同篇切換、列表與增修流程見[雙語發文與正式文章清冊](bilingual-articles.md)。
 
 本契約透過 GitHub PR 檢查將「忘記欄位」變成可發現的失敗；它**不是**單靠提示詞就能保證所有平台讀到。為遵守既有 docs/codex-workflow.md §12 的「修改上位規則需全新任務驗證」，本輪不直接修改 AGENTS.md 或該文件。若未來要讓其他 Harness 原生啟動即強制載入新契約，必須先完成其規定的真實新任務驗證。

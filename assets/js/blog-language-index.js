@@ -162,6 +162,67 @@
         installList(native, rows, url);
     }
 
+    // Blogger renders full Chinese posts and clips pages by payload size. Its
+    // native pager rounds the last post's timestamp to the minute, skipping any
+    // posts from that minute. Its endpoint accepts whole seconds, not fractions.
+    function repairNativePager(pager, rows, displayed, url) {
+        const first = rows.findIndex(row => String(row.id) === displayed[0]);
+        if (first < 0 || !displayed.every((id, i) => String(rows[first + i]?.id) === id)) return;
+        const after = first + displayed.length;
+        const listPath = label(url) ? url.pathname : "/search";
+        const home = new URL(label(url) ? url.pathname : "/", url);
+        if (url.searchParams.has("m")) home.searchParams.set("m", url.searchParams.get("m"));
+
+        function wholeSecond(row) {
+            return row.published.replace(/\.\d+(?=Z|[+-]\d\d:\d\d$)/, "");
+        }
+
+        function fromIndex(index, size) {
+            if (!index) return new URL(home);
+            // Two articles published in the same second cannot be separated by
+            // a Blogger date cursor. The exact next Post remains a valid link.
+            if (wholeSecond(rows[index - 1]) === wholeSecond(rows[index])) return new URL(rows[index].zh.url);
+            const target = new URL(listPath, url);
+            target.searchParams.set("updated-max", wholeSecond(rows[index - 1]));
+            target.searchParams.set("max-results", String(size));
+            if (home.searchParams.has("m")) target.searchParams.set("m", home.searchParams.get("m"));
+            return target;
+        }
+
+        function amend(direction, target) {
+            const name = "blog-pager-" + direction + "-link";
+            let link = pager.querySelector("a." + name);
+            if (!target) {
+                if (link) link.remove();
+                return;
+            }
+            if (!link) {
+                const mobileHome = pager.querySelector(":scope > #blog-pager-home-link");
+                const wrapper = el(mobileHome ? "div" : "span");
+                if (mobileHome) wrapper.className = "mobile-link-button";
+                wrapper.id = name;
+                link = el("a", direction === "older" ? "較舊的文章" : "較新的文章");
+                link.className = name;
+                wrapper.append(link);
+                const homeLink = mobileHome || pager.querySelector(":scope > .home-link");
+                pager.insertBefore(wrapper, direction === "newer" ? pager.firstChild : homeLink);
+            }
+            link.href = target.href;
+        }
+
+        let older = null;
+        if (after < rows.length) {
+            older = fromIndex(after, 2);
+            // Preserve an unusually short/long page for the reverse handoff.
+            if (displayed.length !== 2 && isList(older)) older.searchParams.set("rz-from", displayed[0]);
+        }
+        const origin = url.searchParams.get("rz-from");
+        const previous = origin ? rows.findIndex(row => String(row.id) === origin) : -1;
+        const before = previous >= 0 && previous < first ? previous : Math.max(0, first - 2);
+        amend("older", older);
+        amend("newer", first > 0 ? fromIndex(before, first - before) : null);
+    }
+
     function installList(native, rows, url) {
         const requested = label(url);
         const tag = category(requested)?.id || requested;
@@ -176,8 +237,8 @@
         }
         // Blogger's native cursors can skip older Posts. English pages use every
         // verified edition in the catalog, in publication order, after label filtering.
-        const entries = rows.filter(row => validEdition(row.en) &&
-            (!tag || row.categories.includes(tag) || row.labels.includes(tag)));
+        const inCategory = rows.filter(row => !tag || row.categories.includes(tag) || row.labels.includes(tag));
+        const entries = inCategory.filter(row => validEdition(row.en));
         const available = new Map(entries.map(row => [String(row.id), row]));
         const pageSize = 7;
         const totalPages = Math.max(1, Math.ceil(entries.length / pageSize));
@@ -206,6 +267,7 @@
         english.lang = "en";
         english.setAttribute("aria-label", "Articles");
         const pager = native.parentNode.querySelector(":scope > .blog-pager");
+        if (pager && nativePosts.size) repairNativePager(pager, inCategory, [...nativePosts.keys()], url);
         const originalDisplay = new Map();
         const cards = new Map();
         const buttons = new Map();
