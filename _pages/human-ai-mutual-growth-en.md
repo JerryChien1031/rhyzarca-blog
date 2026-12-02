@@ -1,4 +1,6 @@
 ---
+blogger_page_id: '1038612441521002774'
+blogger_page_url: https://blog.rhyzarca.com/p/human-ai-mutual-growth-en.html
 description: How can a set of scattered quotations become an exercise in solving a
   problem together? Follow a person and an AI as they find data, connect tools, and
   hand work across platforms without losing what they have learned.

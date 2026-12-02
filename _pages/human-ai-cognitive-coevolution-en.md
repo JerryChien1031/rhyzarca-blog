@@ -1,4 +1,6 @@
 ---
+blogger_page_id: '4340598563809313548'
+blogger_page_url: https://blog.rhyzarca.com/p/human-ai-cognitive-coevolution-en.html
 description: Drawing on the extended mind, Google RSI, and AGI forecasts for 2027–2028,
   this article explores how people extend cognition, how AI accumulates experience,
   and how the two might evolve together while humans retain decision-making authority.
