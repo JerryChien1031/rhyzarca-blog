@@ -137,9 +137,9 @@ document.addEventListener("DOMContentLoaded", function () {
     var postBody = document.querySelector(".post-body, .entry-content");
     if (postBody) {
         if (window.location.pathname === "/p/about.html") postBody.classList.add("about-profile");
-        /* 3. 自動掃描 H2 生成目錄 (TOC) */
+        /* 3. Retain the legacy outline on pages without a published post TOC. */
         var headings = postBody.querySelectorAll("h2");
-        if (headings.length >= 2 && !document.getElementById("rhyzarca-toc")) {
+        if (headings.length >= 2 && !postBody.querySelector("[data-rz-post-toc]") && !document.getElementById("rhyzarca-toc")) {
             var tocContainer = document.createElement("div");
             tocContainer.id = "rhyzarca-toc";
             tocContainer.innerHTML = '<div class="toc-title">📑 本文目錄</div>';

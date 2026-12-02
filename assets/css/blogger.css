@@ -71,7 +71,7 @@ body {
 }
 
 /* 5. 自動生成目錄 (TOC) 容器 */
-#rhyzarca-toc {
+:is(#rhyzarca-toc, [data-rz-post-toc]) {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
@@ -80,32 +80,37 @@ body {
     box-sizing: border-box;
 }
 
-#rhyzarca-toc .toc-title {
+:is(#rhyzarca-toc, [data-rz-post-toc]) .toc-title {
+    display: block;
     font-weight: 700;
     font-size: 1.05rem;
     margin-bottom: 0.75rem;
     color: #0f172a;
 }
 
-#rhyzarca-toc ul {
+:is(#rhyzarca-toc, [data-rz-post-toc]) ul {
     list-style: none;
     padding-left: 0;
     margin: 0;
 }
 
-#rhyzarca-toc li {
+:is(#rhyzarca-toc, [data-rz-post-toc]) li {
     margin: 0.4rem 0;
 }
 
-#rhyzarca-toc a {
+:is(#rhyzarca-toc, [data-rz-post-toc]) a {
     color: #2563eb;
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
-#rhyzarca-toc a:hover {
+:is(#rhyzarca-toc, [data-rz-post-toc]) a:hover {
     color: #1d4ed8;
     text-decoration: underline;
+}
+
+.post-body [data-rz-toc-target] {
+    scroll-margin-top: 3.5rem;
 }
 
 /* 6. 表格樣式優化 */

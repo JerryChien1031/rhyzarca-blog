@@ -35,6 +35,40 @@ def mark_external_links(soup):
         link['rel'] = rel + [token for token in ('noopener', 'noreferrer') if token not in existing]
 
 
+def add_post_toc(soup, stem):
+    """Keep the Chinese post's outline in its HTML, including after a language switch."""
+    headings = [h for h in soup.select('h2, h3, h4')
+                if h.get_text(strip=True) and not h.find_parent(['nav', 'pre', 'template'])]
+    if not headings or soup.select_one('[data-rz-post-toc]'):
+        return
+    levels = sorted({h.name for h in headings})
+    main = [h for h in headings if h.name == levels[0]]
+    if len(main) == 1 and len(levels) > 1:
+        main = [h for h in headings if h.name in levels[:2]]
+
+    toc = soup.new_tag('nav', attrs={'data-rz-post-toc': '', 'aria-label': '本文目錄'})
+    title = soup.new_tag('strong', attrs={'class': 'toc-title'})
+    title.string = '📑 本文目錄'
+    toc.append(title)
+    items = soup.new_tag('ul')
+    toc.append(items)
+    used_ids = {node['id'] for node in soup.select('[id]')}
+    for index, heading in enumerate(main, start=1):
+        if not heading.get('id'):
+            anchor = f'rz-{stem}-{index}'
+            while anchor in used_ids:
+                anchor += '-section'
+            heading['id'] = anchor
+            used_ids.add(anchor)
+        heading['data-rz-toc-target'] = ''
+        link = soup.new_tag('a', href='#' + heading['id'])
+        link.string = heading.get_text().strip()
+        item = soup.new_tag('li')
+        item.append(link)
+        items.append(item)
+    main[0].insert_before(toc)
+
+
 def parse_and_convert(filepath, catalog=None):
     """
     讀取 Markdown 檔案，解析 Frontmatter，
@@ -66,6 +100,8 @@ def parse_and_convert(filepath, catalog=None):
             img['src'] = f"{CDN_BASE_URL}{src}"
 
     source = Path(filepath).resolve()
+    if source.parent.name == '_posts':
+        add_post_toc(soup, source.stem)
     if source.parent.name in ('_posts', '_pages'):
         if catalog is None:
             catalog = load_catalog(source.parent.parent)
