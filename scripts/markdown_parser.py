@@ -35,8 +35,8 @@ def mark_external_links(soup):
         link['rel'] = rel + [token for token in ('noopener', 'noreferrer') if token not in existing]
 
 
-def add_post_toc(soup, stem):
-    """Keep the Chinese post's outline in its HTML, including after a language switch."""
+def add_post_toc(soup, stem, label):
+    """Publish the outline in the article body so it survives language switches."""
     headings = [h for h in soup.select('h2, h3, h4')
                 if h.get_text(strip=True) and not h.find_parent(['nav', 'pre', 'template'])]
     if not headings or soup.select_one('[data-rz-post-toc]'):
@@ -46,9 +46,9 @@ def add_post_toc(soup, stem):
     if len(main) == 1 and len(levels) > 1:
         main = [h for h in headings if h.name in levels[:2]]
 
-    toc = soup.new_tag('nav', attrs={'data-rz-post-toc': '', 'aria-label': '本文目錄'})
+    toc = soup.new_tag('nav', attrs={'data-rz-post-toc': '', 'aria-label': label})
     title = soup.new_tag('strong', attrs={'class': 'toc-title'})
-    title.string = '📑 本文目錄'
+    title.string = f'📑 {label}'
     toc.append(title)
     items = soup.new_tag('ul')
     toc.append(items)
@@ -101,7 +101,9 @@ def parse_and_convert(filepath, catalog=None):
 
     source = Path(filepath).resolve()
     if source.parent.name == '_posts':
-        add_post_toc(soup, source.stem)
+        add_post_toc(soup, source.stem, '本文目錄')
+    elif source.parent.name == '_pages' and metadata.get('lang') == 'en' and metadata.get('translation_of'):
+        add_post_toc(soup, source.stem, 'Table of Contents')
     if source.parent.name in ('_posts', '_pages'):
         if catalog is None:
             catalog = load_catalog(source.parent.parent)

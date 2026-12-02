@@ -44,13 +44,35 @@ class PostTocTests(unittest.TestCase):
     def test_scope_and_short_articles(self):
         self.assertFalse(self.render('A short note.').select('[data-rz-post-toc]'))
         self.assertFalse(self.render('## One\n\n## Two', folder='_pages').select('[data-rz-post-toc]'))
+        page = '---\nlang: en\n---\n\n## About\n\n## Contact'
+        self.assertFalse(self.render(page, folder='_pages').select('[data-rz-post-toc]'))
         soup = self.render('## One\n\n### Subchapter')
         self.assertEqual([a.get_text() for a in soup.select('nav a')], ['One', 'Subchapter'])
 
-    def test_existing_tesla_fragments(self):
-        source = ROOT / '_posts/2026-12-03-machine-hermeneutics-tesla-mental-lab.md'
+    def test_english_h3_outline_is_in_the_body_imported_on_language_switch(self):
+        source = ROOT / '_pages/rhyzarca-origin-and-value-en.md'
         _, html = parse_and_convert(source)
         soup = BeautifulSoup(html, 'html.parser')
-        toc = soup.select_one('[data-rz-edition-body][lang="zh-TW"] nav[data-rz-post-toc]')
-        self.assertEqual([a['href'] for a in toc.select('a')], [f'#section-{i}' for i in range(6)])
-        self.assertIn('互動', soup.find(id='section-2').get_text())
+        body = soup.select_one('[data-rz-edition-body][lang="en"]')
+        toc, = body.select('nav[data-rz-post-toc]')
+        self.assertEqual(toc['aria-label'], 'Table of Contents')
+        self.assertIn('Table of Contents', toc.select_one('.toc-title').get_text())
+        links = toc.select('a')
+        headings = body.select('h3')
+        self.assertEqual([a.get_text() for a in links], [h.get_text().strip() for h in headings])
+        for link, heading in zip(links, headings):
+            self.assertEqual(body.find_all(id=link['href'][1:]), [heading])
+        self.assertIn(body.select_one('blockquote h3'), headings)
+
+    def test_existing_tesla_fragments(self):
+        editions = (
+            ('_posts/2026-12-03-machine-hermeneutics-tesla-mental-lab.md', 'zh-TW', '互動'),
+            ('_pages/tesla-mental-lab-en.md', 'en', 'teams'),
+        )
+        for path, lang, chapter in editions:
+            with self.subTest(lang=lang):
+                _, html = parse_and_convert(ROOT / path)
+                soup = BeautifulSoup(html, 'html.parser')
+                toc, = soup.select(f'[data-rz-edition-body][lang="{lang}"] nav[data-rz-post-toc]')
+                self.assertEqual([a['href'] for a in toc.select('a')], [f'#section-{i}' for i in range(6)])
+                self.assertIn(chapter, soup.find(id='section-2').get_text())

@@ -639,6 +639,18 @@
                 edition.querySelectorAll("script").forEach(script => script.remove());
                 const reader = document.importNode(edition, true);
                 reader.dataset.rzExpanded = "";
+                // The Chinese original stays in the list DOM. Give the English
+                // copy its own fragment targets even when both editions use the same IDs.
+                const fragments = new Map();
+                for (const heading of reader.querySelectorAll("[data-rz-toc-target][id]")) {
+                    const original = "#" + heading.id;
+                    heading.id = "rz-list-" + id + "-" + heading.id;
+                    fragments.set(original, "#" + heading.id);
+                }
+                for (const link of reader.querySelectorAll('a[href^="#"]')) {
+                    const target = fragments.get(link.getAttribute("href"));
+                    if (target) link.setAttribute("href", target);
+                }
                 const images = [...reader.querySelectorAll("img")];
                 images.slice(1).forEach(image => { image.loading = "lazy"; });
                 const body = card.querySelector(bodySelector);

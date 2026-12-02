@@ -24,7 +24,7 @@ translation_source_commit: 0b16c77a6db2b7054b0c2ebe7e668c3214b19a26
 
 ---
 
-## 1. Machine hermeneutics begins in a wind corridor
+## 1. Machine hermeneutics begins in a wind corridor {#section-0}
 
 In a science-fiction memoir by Jack Clark, a researcher walks six miles down a corridor. Whenever he strays from the center, air blowing from all sides pushes him back. He experiences with his own body how a magnetic field confines plasma in a fusion reactor. Clark calls spaces like this **didactic architecture**. [Jack Clark, *Import AI* #482](https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks)
 
@@ -34,7 +34,7 @@ I want to take that question a step further. Someone who has walked down the cor
 
 A materials research example shows how much turns on that distinction. In a development example for **SciResearch-Eval**, researchers generated temperature data using a model of a specimen with a glued joint. They then fitted a model that ignored the joint to those data. The two temperature curves nearly overlapped, yet the estimated thermal conductivity was 12% below the known value. The model attributed some of the thermal resistance at the joint to the material itself. A reader shown only the best-fitting curve would have little reason to suspect the joint. [SciResearch-Eval, Figure 1](https://arxiv.org/html/2611.21541v1#S1.F1)
 
-## 2. Bringing the turbine in Tesla’s mind to a shared workbench
+## 2. Bringing the turbine in Tesla’s mind to a shared workbench {#section-1}
 
 In his autobiography, Nikola Tesla recalls assembling a turbine in his mind, letting it run, noticing an imbalance, and adjusting the design. I borrow that image for the **Tesla Mental Lab**, a simulation environment where people can share, modify, and rerun a model. No one else could see the turbine in Tesla’s mind. At this imagined workbench, a second person could open the same turbine model, save a copy, and swap out one blade. Running the two versions side by side, both people could point to where their predictions begin to diverge. [Tesla, *My Inventions*, Chapter I](https://en.wikisource.org/wiki/My_Inventions#I._My_Early_Life.)
 
@@ -48,7 +48,7 @@ The next team needs to be able to look up the model, initial conditions, and mea
 
 ---
 
-## 3. How the teams influence one another in the Tesla Mental Lab
+## 3. How the teams influence one another in the Tesla Mental Lab {#section-2}
 
 The next four scenes are a thought experiment. A materials team’s work order, a game replay, a mathematician’s draft, and a lesson plan all sit on the same platform. Each group has its own deadline.
 
@@ -126,7 +126,7 @@ Players and researchers have handed work to one another in real life as well. In
 
 ---
 
-## 4. What can people and AI still do once they leave the platform?
+## 4. What can people and AI still do once they leave the platform? {#section-3}
 
 There is another scene in Clark’s story. Over dinner in the entrance hall, the researchers find themselves lowering their voices, all of their own accord. The corridors taught them something about plasma. Without anyone noticing, the building also changed how they spoke to one another. If the platform makes it ever easier to look up the adhesive layer, the probes, and the shutdown history, I wonder how many explanations outside that menu will occur to someone the next time something goes wrong. [Clark’s fictional memoir](https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks)
 
@@ -144,7 +144,7 @@ Back in Clark’s corridor, what I most want to know is whether someone who has 
 
 ---
 
-## 5. How does understanding a machine’s discovery change the questions we ask?
+## 5. How does understanding a machine’s discovery change the questions we ask? {#section-4}
 
 Lin Cen’s student spotted the problem the first time around. Both explanations fit the readings. Why pick one? In the next class, the student drew two cooling plates, with residual heat on the left of one and on the right of the other. The machine’s reasoning was easy enough to follow in the forward direction. Given the initial state inside the plate, one could calculate what the probes on the centerline would read next. But two different starting points led to the same readings. Working backward from those readings left both explanations open. The student could now say exactly why the original question asked for a judgment that the observations could not support.
 
@@ -156,7 +156,7 @@ Clark’s researchers learned to lower their voices without noticing. If the Tes
 
 ---
 
-## 6. How Rhyzarca lets a human question start the next round of research
+## 6. How Rhyzarca lets a human question start the next round of research {#section-5}
 
 Shen Qiao’s question, “When you swap the two sides, do the measurement points move?”, could change what the AI did next because it pointed back to a counterexample anyone could reproduce. Swap the initial values on the two sides and the observations on the centerline stay exactly the same. That gave the AI a method it could try elsewhere. First construct two states the existing measurements might confuse. Then find a change that would make their predictions diverge. Applied to the cooling plate, this led to the idea of increasing airflow on one side. Whether the method saves measurements on another device, and under what conditions it fails, are questions for new controlled comparisons.
 
