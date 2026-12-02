@@ -1,19 +1,22 @@
 ---
-layout: post
-title: "機器詮釋學（Machine Hermeneutics）與特斯拉心像平台——人如何讀懂機器的發現，AI 又如何從人的追問中學會設計下一場實驗？"
-date: 2026-12-03 00:25:00 +0800
-categories:
-  - speculations
-tags:
-  - Machine-Hermeneutics
-  - Digital-Twin
-  - Recursive-Self-Improvement
-  - Epistemic-Ledger
-  - Human-AI-Coevolution
-  - Thought-Experiment
-description: "散熱板兩側輪流留熱，中線上的兩支探針卻讀出相同的溫度。從一場遊戲爭議到一道數學反例，看人的追問如何改變 AI 設計實驗的方法。"
 blogger_permalink_slug: tesla-mental-lab
+blogger_post_id: '747676829520766487'
+blogger_post_url: https://blog.rhyzarca.com/2026/12/tesla-mental-lab.html
+blogger_published_at: '2026-12-03T01:16:02+08:00'
+categories:
+- speculations
+date: 2026-12-03 00:25:00 +0800
+description: 散熱板兩側輪流留熱，中線上的兩支探針卻讀出相同的溫度。從一場遊戲爭議到一道數學反例，看人的追問如何改變 AI 設計實驗的方法。
 image: /assets/images/posts/2026-12-03-machine-hermeneutics-tesla-mental-lab_1.jpg
+layout: post
+tags:
+- Machine-Hermeneutics
+- Digital-Twin
+- Recursive-Self-Improvement
+- Epistemic-Ledger
+- Human-AI-Coevolution
+- Thought-Experiment
+title: 機器詮釋學（Machine Hermeneutics）與特斯拉心像平台——人如何讀懂機器的發現，AI 又如何從人的追問中學會設計下一場實驗？
 ---
 
 ![研究者移動風廊裡的透明隔板，藍色與金色的氣流路徑在隔板後分開](/assets/images/posts/2026-12-03-machine-hermeneutics-tesla-mental-lab_1.jpg)
