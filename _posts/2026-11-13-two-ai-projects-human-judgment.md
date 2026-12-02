@@ -1,4 +1,5 @@
 ---
+blogger_published_at: '2026-11-13T11:46:49.521+08:00'
 blogger_permalink_slug: two-ai-projects-human-judgment
 blogger_post_id: '4357768617267032194'
 blogger_post_url: https://blog.rhyzarca.com/2026/11/two-ai-projects-human-judgment.html

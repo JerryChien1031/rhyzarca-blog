@@ -1,4 +1,6 @@
 ---
+blogger_post_url: https://blog.rhyzarca.com/2026/09/blog-post_100.html
+blogger_published_at: '2026-09-02T23:15:15.324+08:00'
 blogger_post_id: '9100259439524101384'
 categories:
 - insights

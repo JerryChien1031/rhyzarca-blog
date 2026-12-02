@@ -1,4 +1,6 @@
 ---
+blogger_post_url: https://blog.rhyzarca.com/2026/10/claude-code-openai-codex.html
+blogger_published_at: '2026-10-22T04:32:58.435+08:00'
 blogger_post_id: '2348830972431582157'
 categories:
 - practice

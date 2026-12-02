@@ -1,4 +1,6 @@
 ---
+blogger_post_url: https://blog.rhyzarca.com/2026/09/bci-agi_0874824434.html
+blogger_published_at: '2026-09-02T23:15:37.165+08:00'
 blogger_post_id: '3172284516608159184'
 categories:
 - insights

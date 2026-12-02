@@ -4,15 +4,20 @@ import frontmatter
 import markdown
 from bs4 import BeautifulSoup
 try:
+    from .blog_language import add_navigation, catalog_script, load_catalog
     from .blogger_taxonomy import render_category_runtime
 except ImportError:
+    from blog_language import add_navigation, catalog_script, load_catalog
     from blogger_taxonomy import render_category_runtime
 
 # 將此處替換為您的 GitHub 使用者名稱與倉庫名稱
 # 格式為：https://cdn.jsdelivr.net/gh/使用者名稱/倉庫名稱@main
 CDN_BASE_URL = "https://cdn.jsdelivr.net/gh/jerrychien1031/rhyzarca-blog@main"
 
-def parse_and_convert(filepath):
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def parse_and_convert(filepath, catalog=None):
     """
     讀取 Markdown 檔案，解析 Frontmatter，
     將內文轉為 HTML，並替換圖片為 CDN 絕對路徑。
@@ -41,19 +46,19 @@ def parse_and_convert(filepath):
             # 將本地相對路徑替換為 jsDelivr CDN 絕對路徑
             img['src'] = f"{CDN_BASE_URL}{src}"
 
-    # An edition links only to the verified translation of this Blogger post.
-    edition = soup.select_one('nav[data-rz-article][data-rz-lang]')
-    if edition:
-        self_url = metadata.get('blogger_page_url') or metadata.get('blogger_post_url')
-        if self_url:
-            edition['data-rz-self'] = self_url
-        localized = soup.new_tag('div', lang=edition['data-rz-lang'])
-        for element in list(soup.contents):
-            localized.append(element.extract())
-        soup.append(localized)
-        reader = soup.new_tag('script', attrs={'data-rz-edition-reader': ''})
-        reader.string = (Path(__file__).resolve().parents[1] / 'assets/js/article-language.js').read_text(encoding='utf-8')
-        soup.append(reader)
+    source = Path(filepath).resolve()
+    if source.parent.name in ('_posts', '_pages'):
+        if catalog is None:
+            catalog = load_catalog(source.parent.parent)
+        if add_navigation(soup, metadata, catalog):
+            reader = soup.new_tag('script', attrs={'data-rz-edition-reader': ''})
+            reader.string = (ROOT / 'assets/js/article-language.js').read_text(encoding='utf-8')
+            soup.append(reader)
+        if catalog:
+            soup.append(catalog_script(soup, catalog))
+            index = soup.new_tag('script', attrs={'data-rz-index-reader': ''})
+            index.string = (ROOT / 'assets/js/blog-language-index.js').read_text(encoding='utf-8')
+            soup.append(index)
 
     # 分類隨正式 HTML 發布，避免讀者仍使用快取七天的舊版 theme JS。
     # 同一首頁可能顯示多篇文章；runtime 有版本鎖與冪等更新，不重複導覽。

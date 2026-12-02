@@ -1,4 +1,6 @@
 ---
+blogger_post_url: https://blog.rhyzarca.com/2026/09/vs-gemini-notebook-ai_0285988393.html
+blogger_published_at: '2026-09-02T23:14:42.092+08:00'
 blogger_post_id: '1417675867966245296'
 categories:
 - insights

@@ -1,4 +1,5 @@
 ---
+blogger_published_at: '2026-11-06T11:35:30.975+08:00'
 blogger_migrate_expected_old_path: /2026/11/ai.html
 blogger_migrate_from_id: '4084431856132265811'
 blogger_permalink_slug: human-ai-mutual-growth

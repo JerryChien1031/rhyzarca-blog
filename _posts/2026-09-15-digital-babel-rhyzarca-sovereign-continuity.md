@@ -1,4 +1,6 @@
 ---
+blogger_post_url: https://blog.rhyzarca.com/2026/09/agi-rhyzarca_0615099013.html
+blogger_published_at: '2026-09-15T11:50:35.459+08:00'
 blogger_post_id: '5366443801176099018'
 categories:
 - insights

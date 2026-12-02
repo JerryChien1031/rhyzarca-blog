@@ -1,4 +1,6 @@
 ---
+translation_of: '4357768617267032194'
+translation_source_commit: 'ef3523494d605fbce2504fd2e25aa25e413f3b7d'
 blogger_page_id: '3065096854846916044'
 blogger_page_url: https://blog.rhyzarca.com/p/two-ai-projects-human-judgment-en.html
 description: Two projects put AI to work on invoice review and interactive storytelling.

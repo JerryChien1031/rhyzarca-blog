@@ -55,7 +55,7 @@ def get_blogger_service(client_secret_file='client_secret.json', token_file='tok
 
     return build('blogger', 'v3', credentials=creds)
 
-def publish_post(service, blog_id, title, html_content, labels=None, existing_post_id=None):
+def publish_post(service, blog_id, title, html_content, labels=None, existing_post_id=None, *, checkpoint=None):
     """
     將文章發布或更新到 Blogger。
     如果提供了 existing_post_id，則執行覆蓋更新 (Update)；否則執行新增 (Insert)。
@@ -75,6 +75,8 @@ def publish_post(service, blog_id, title, html_content, labels=None, existing_po
             request = service.posts().insert(blogId=blog_id, body=post_data)
 
         response = request.execute()
+        if checkpoint:
+            checkpoint(response)
         return response.get('id')
 
     except Exception as e:
@@ -153,7 +155,11 @@ def resolve_page(service, blog_id, metadata):
     return None
 
 
-def upsert_page(service, blog_id, metadata, html_content, checkpoint):
+class PageInsertUnconfirmed(RuntimeError):
+    """An ambiguous insert has not yet appeared in Blogger's identity lookup."""
+
+
+def upsert_page(service, blog_id, metadata, html_content, checkpoint, *, allow_insert=True):
     key = metadata.get('page_key', '')
     if not re.fullmatch(r'[a-z][a-z0-9]*(?:-[a-z0-9]+)*', key):
         raise ValueError('page_key must be a stable lowercase ASCII slug.')
@@ -161,7 +167,14 @@ def upsert_page(service, blog_id, metadata, html_content, checkpoint):
     page = resolve_page(service, blog_id, metadata)
     if page is None:
         # No documented slug field: seed with ASCII title, then rename.
-        page = insert_page(service, blog_id, key, content)
+        if not allow_insert:
+            raise PageInsertUnconfirmed(key)
+        try:
+            page = insert_page(service, blog_id, key, content)
+        except HttpError as exc:
+            # A server failure may arrive after the Page was committed.
+            exc.page_insert_uncertain = 500 <= exc.resp.status < 600
+            raise
         checkpoint(page)
     page = update_page(service, blog_id, page['id'], metadata['title'], content)
     checkpoint(page)
