@@ -41,6 +41,8 @@ image: /assets/images/posts/2026-11-06-example-title_1.png
 
 固定必填：layout: post；非空 title、date（含 +0800，日期與檔名前十碼一致）、categories、tags、description、image。摘要建議 120 字內。分類按文章主題設定，不強制所有文章同分類。新草稿不得有未經實際發佈的 blogger_post_id。
 
+文章中的站內延伸閱讀、章節與語言切換沿用原分頁。站外網頁連結（含引用、參考資料及外部作品）在新分頁開啟。中英文共用發布轉換器處理這項規則，撰稿時使用一般 Markdown 連結即可。
+
 ## 3. 位置固定，風格自由
 
 現有正式長文的主要格式是：**Front Matter → 首圖 → 圖說 → TL;DR → 分隔線 → 正文**。

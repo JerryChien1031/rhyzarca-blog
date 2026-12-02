@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from urllib.parse import urlsplit
 import frontmatter
 import markdown
 from bs4 import BeautifulSoup
@@ -15,6 +16,23 @@ except ImportError:
 CDN_BASE_URL = "https://cdn.jsdelivr.net/gh/jerrychien1031/rhyzarca-blog@main"
 
 ROOT = Path(__file__).resolve().parents[1]
+BLOG_HOST = 'blog.rhyzarca.com'
+
+
+def mark_external_links(soup):
+    """Publish link behavior with the body so it survives in-place language changes."""
+    for link in soup.select('a[href]:not([download])'):
+        try:
+            url = urlsplit(link['href'])
+            host = url.hostname
+        except ValueError:
+            continue
+        if url.scheme not in ('', 'http', 'https') or not host or host.rstrip('.') == BLOG_HOST:
+            continue
+        link['target'] = '_blank'
+        rel = [token for token in link.get('rel', []) if token.lower() != 'opener']
+        existing = {token.lower() for token in rel}
+        link['rel'] = rel + [token for token in ('noopener', 'noreferrer') if token not in existing]
 
 
 def parse_and_convert(filepath, catalog=None):
@@ -40,6 +58,7 @@ def parse_and_convert(filepath, catalog=None):
 
     # 3. 替換圖片路徑為 CDN 網址
     soup = BeautifulSoup(html_content, 'html.parser')
+    mark_external_links(soup)
     for img in soup.find_all('img'):
         src = img.get('src')
         if src and src.startswith('/assets/images/'):
