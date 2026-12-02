@@ -190,9 +190,9 @@ As we stand at the threshold between an old civilization and a new one, put your
 ---
 
 > ### 🔗 Context and Further Reading
-> * **The limits of tools and understanding:** [Smart vs. Seasoned: When Gemini Notebook Gives AI an Expert’s Credentials, Options Begin with What We Know and Decisions Draw on Aptitude](https://blog.rhyzarca.com/2026/09/vs-gemini-notebook-ai_0285988393.html)
-> * **Exploring a society taken to its logical extreme:** [A BCI × AGI Society of Shared Governance and Production: As Information Gaps Lose Their Force and Disclosure Rises, What Kind of System Might Emerge?](https://blog.rhyzarca.com/2026/09/bci-agi_0874824434.html)
-> * **The eventual destination:** [When AGI Becomes Civilization’s Public Brain: Why Can Rhyzarca Exist?](https://blog.rhyzarca.com/2026/09/agi-rhyzarca_0627294882.html)
+> * **The limits of tools and understanding:** [Smart vs. Seasoned: When Gemini Notebook Gives AI an Expert’s Credentials, Options Begin with What We Know and Decisions Draw on Aptitude](https://blog.rhyzarca.com/p/intelligence-vs-insight-en.html)
+> * **Exploring a society taken to its logical extreme:** [A BCI × AGI Society of Shared Governance and Production: As Information Gaps Lose Their Force and Disclosure Rises, What Kind of System Might Emerge?](https://blog.rhyzarca.com/p/bci-agi-civilization-en.html)
+> * **The eventual destination:** [When AGI Becomes Civilization’s Public Brain: Why Can Rhyzarca Exist?](https://blog.rhyzarca.com/p/agi-public-brain-en.html)
 
 ---
 

@@ -519,7 +519,7 @@ One test would withhold the old chat transcript and provide only the external kn
 
 If it cannot do that, a claim of “cross-model memory” is premature. We may have left documents behind without leaving records someone can use to continue the work.
 
-This follows the same line of thought as Rhyzarca's earlier [“Digital Tower of Babel”](https://blog.rhyzarca.com/2026/09/agi-rhyzarca_0615099013.html). Keeping the data from disappearing is only part of the task. We should be able to trace an answer to its evidence, a result to its design rationale, and a failure to a way to rebuild.
+This follows the same line of thought as Rhyzarca's earlier [“Digital Tower of Babel”](https://blog.rhyzarca.com/p/digital-babel-sovereign-continuity-en.html). Keeping the data from disappearing is only part of the task. We should be able to trace an answer to its evidence, a result to its design rationale, and a failure to a way to rebuild.
 
 
 #### When you switch AIs, skip the retelling
@@ -632,7 +632,7 @@ Facing the unknown then goes beyond getting an AI answer or learning another pro
 **Earlier work from Rhyzarca**
 
 - [“Intelligence vs. Insight” (original article on GitHub)](https://github.com/JerryChien1031/rhyzarca-blog/blob/main/_posts/2026-08-18-intelligence-vs-insight-gemini-notebook-changes-perception.md): The difference between reasoning ability and a knowledge base.
-- [“Digital Tower of Babel”](https://blog.rhyzarca.com/2026/09/agi-rhyzarca_0615099013.html): Preserving evidence, reasons, and the human ability to retrace an understanding.
+- [“Digital Tower of Babel”](https://blog.rhyzarca.com/p/digital-babel-sovereign-continuity-en.html): Preserving evidence, reasons, and the human ability to retrace an understanding.
 - [“Claude Code × OpenAI Codex Harness Engineering” (original article on GitHub)](https://github.com/JerryChien1031/rhyzarca-blog/blob/main/_posts/2026-10-22-claude-codex-harness-engineering-auto-workflow.md): Bounded tests, cross-platform work status, and acceptance.
 
 ---

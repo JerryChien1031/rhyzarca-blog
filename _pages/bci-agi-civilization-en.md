@@ -319,9 +319,9 @@ In a future AGI society, knowledge, technology, and cognition would all change q
 ---
 
 > ### 🔗 Intellectual context and further reading
-> * **Origins of the four constitutional features**: [As AGI becomes a cognitive giant and humans gradually leave the labor force, what kind of intelligence will society need?](https://blog.rhyzarca.com/2026/09/agi_01025053811.html)
-> * **What makes human beings irreplaceable**: [From Information Arbitrage to a Cognitive Commons: When AGI Takes Over Production, How Can People Realize Their Irreplaceable Value?](https://blog.rhyzarca.com/2026/09/agi_0896037257.html)
-> * **The epistemic ledger in practice**: [When AGI Becomes Civilization's Public Brain, Why Can Rhyzarca Exist?](https://blog.rhyzarca.com/2026/09/agi-rhyzarca_0627294882.html)
+> * **Origins of the four constitutional features**: [As AGI becomes a cognitive giant and humans gradually leave the labor force, what kind of intelligence will society need?](https://blog.rhyzarca.com/p/agi-and-human-governance-en.html)
+> * **What makes human beings irreplaceable**: [From Information Arbitrage to a Cognitive Commons: When AGI Takes Over Production, How Can People Realize Their Irreplaceable Value?](https://blog.rhyzarca.com/p/agi-and-human-value-en.html)
+> * **The epistemic ledger in practice**: [When AGI Becomes Civilization's Public Brain, Why Can Rhyzarca Exist?](https://blog.rhyzarca.com/p/agi-public-brain-en.html)
 
 ---
 

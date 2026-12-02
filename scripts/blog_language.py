@@ -3,7 +3,7 @@ from datetime import datetime
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import frontmatter
 
@@ -90,16 +90,47 @@ def load_catalog(root):
     return sorted(rows.values(), key=lambda row: (timestamp(row['published']), row['id']), reverse=True)
 
 
+def localize_article_links(soup, source_url, lang, catalog):
+    """Use the reading language for editorial links to known Blogger articles."""
+    by_path = {
+        urlsplit(edition['url']).path: row[lang]
+        for row in catalog for edition in (row['zh'], row['en']) if edition
+    }
+    site = urlsplit(source_url).netloc
+    for link in soup.select('a[href]:not([download]):not([hreflang]):not([rel~="alternate"])'):
+        href = link['href'].strip()
+        if not href or href.startswith(('#', '?')):
+            continue
+        try:
+            url = urlsplit(urljoin(source_url, href))
+        except ValueError:
+            continue
+        if url.scheme not in ('http', 'https'):
+            continue
+        default_port = '443' if url.scheme == 'https' else '80'
+        if url.netloc.lower() not in (site, f'{site}:{default_port}') or url.path not in by_path:
+            continue
+        destination = by_path[url.path]
+        if destination:
+            permalink = urlsplit(destination['url'])
+            link['href'] = permalink._replace(query=url.query, fragment=url.fragment).geturl()
+        else:
+            # Keep the citation text until Blogger has published the matching edition.
+            del link['href']
+
+
 def add_navigation(soup, meta, catalog):
     lang = 'en' if 'translation_of' in meta else 'zh'
     post_id = str(meta.get('translation_of') or meta.get('blogger_post_id') or '')
     position = next((i for i, row in enumerate(catalog) if row['id'] == post_id), None)
     previous = soup.select_one('nav[data-rz-article][data-rz-lang]')
+    if position is not None:
+        row = catalog[position]
+        localize_article_links(soup, (row[lang] or row['zh'])['url'], lang, catalog)
     if position is None or not catalog[position]['en']:
         if previous:
             previous.decompose()
         return False
-    row = catalog[position]
     current = row[lang]
     other_lang = 'zh' if lang == 'en' else 'en'
     other = row[other_lang]

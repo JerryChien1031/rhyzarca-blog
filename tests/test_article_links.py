@@ -11,6 +11,46 @@ from markdown_parser import parse_and_convert
 
 
 class ArticleLinksTest(unittest.TestCase):
+    def test_article_references_follow_the_reading_language_in_published_html(self):
+        origin = 'https://blog.rhyzarca.com'
+
+        def edition(path):
+            return {'title': path, 'description': '', 'url': origin + path}
+
+        a = {'id': '1', 'zh': edition('/2026/11/a.html'), 'en': edition('/p/a-en.html')}
+        b = {'id': '2', 'zh': edition('/2026/09/b.html'), 'en': edition('/p/b-en.html')}
+        pending = {'id': '3', 'zh': edition('/2026/09/pending.html'), 'en': None}
+        catalog = [a, b, pending]
+        body = '''
+[Chinese source](/2026/09/b.html?m=1#evidence)
+[English source](//blog.rhyzarca.com/p/b-en.html)
+[Untranslated](/2026/09/pending.html)
+[Category](/search/label/practice)
+[Heading](#evidence)
+[External](https://other.example/2026/09/b.html)
+'''
+        with tempfile.TemporaryDirectory() as directory:
+            for lang, folder, frontmatter in (
+                ('zh', '_posts', "blogger_post_id: '1'"),
+                ('en', '_pages', "translation_of: '1'\nlang: en"),
+            ):
+                with self.subTest(lang=lang):
+                    path = Path(directory) / folder / 'a.md'
+                    path.parent.mkdir()
+                    path.write_text(f'---\n{frontmatter}\n---\n{body}', encoding='utf-8')
+                    _, html = parse_and_convert(path, catalog)
+                    soup = BeautifulSoup(html, 'html.parser')
+                    def href(label):
+                        return soup.find('a', string=label).get('href')
+                    self.assertEqual(href('Chinese source'), b[lang]['url'] + '?m=1#evidence')
+                    self.assertEqual(href('English source'), b[lang]['url'])
+                    self.assertEqual(href('Untranslated'), pending['zh']['url'] if lang == 'zh' else None)
+                    self.assertEqual(href('Category'), '/search/label/practice')
+                    self.assertEqual(href('Heading'), '#evidence')
+                    self.assertEqual(href('External'), 'https://other.example/2026/09/b.html')
+                    switch = soup.select_one('nav[data-rz-article] a[hreflang]')
+                    self.assertEqual(switch['href'], a['en' if lang == 'zh' else 'zh']['url'])
+
     def test_only_external_web_links_open_in_a_new_tab(self):
         markdown = '''[Source](https://arxiv.org/abs/1234)
 [Same blog](https://BLOG.RHYZARCA.COM/2026/11/post.html)

@@ -413,8 +413,8 @@ I consulted these official documents while writing to check the public interface
 
 Two related essays on this site offer additional context. “The Digital Tower of Babel” discusses sources, failures, and paths to reconstruction. “When AGI Is Destined to Become a Cognitive Giant” examines the distinction between proposing and deciding:
 
-- [The Digital Tower of Babel: When AGI Becomes Civilization’s Only Translator, How Can Rhyzarca Preserve Human Understanding?](https://blog.rhyzarca.com/2026/09/agi-rhyzarca_0615099013.html)
-- [When AGI Is Destined to Become a Cognitive Giant and People Gradually Leave the Workforce, What Kind of Intelligence Will Society Need?](https://blog.rhyzarca.com/2026/09/agi_01025053811.html)
+- [The Digital Tower of Babel: When AGI Becomes Civilization’s Only Translator, How Can Rhyzarca Preserve Human Understanding?](https://blog.rhyzarca.com/p/digital-babel-sovereign-continuity-en.html)
+- [When AGI Is Destined to Become a Cognitive Giant and People Gradually Leave the Workforce, What Kind of Intelligence Will Society Need?](https://blog.rhyzarca.com/p/agi-and-human-governance-en.html)
 
 ---
 

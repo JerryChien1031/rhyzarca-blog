@@ -126,8 +126,8 @@ As a first step in putting Rhyzarca's philosophy into practice, this site commit
 
 > ### 🔗 Background and further reading
 > * **Foundation (meta-architecture):** *The Epistemic Ledger: Proof of Personal Existence and an Anchor for Sovereignty in the AI Era* (currently no public link).
-> * **Social diagnosis (intergenerational debt):** [Differences in Perspective and Social Debt: Why Do We Need the Deep Empathy of AGI Servant Leadership in the Algorithmic Age?](https://blog.rhyzarca.com/2026/09/agi_01727026394.html)
-> * **Putting institutions into practice (governance sandbox):** [When AGI Is Destined to Become a Cognitive Giant and People Gradually Leave the Labor Force, What Kind of Intelligence Will Future Society Need?](https://blog.rhyzarca.com/2026/09/agi_01025053811.html)
+> * **Social diagnosis (intergenerational debt):** [Differences in Perspective and Social Debt: Why Do We Need the Deep Empathy of AGI Servant Leadership in the Algorithmic Age?](https://blog.rhyzarca.com/p/perspective-and-systemic-debt-en.html)
+> * **Putting institutions into practice (governance sandbox):** [When AGI Is Destined to Become a Cognitive Giant and People Gradually Leave the Labor Force, What Kind of Intelligence Will Future Society Need?](https://blog.rhyzarca.com/p/agi-and-human-governance-en.html)
 
 ---
 

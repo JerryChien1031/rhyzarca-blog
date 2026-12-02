@@ -105,6 +105,66 @@
         if (node.textContent !== text) node.textContent = text;
     }
 
+    function widgetLanguage(rows) {
+        const widgets = document.querySelectorAll(".widget.FeaturedPost, .widget.PopularPosts, .widget.BlogArchive");
+        const originalUrls = new WeakMap();
+        const originalAttributes = new WeakMap();
+        const byPath = new Map();
+        for (const row of rows) {
+            for (const edition of [row.zh, row.en]) {
+                if (validEdition(edition)) byPath.set(new URL(edition.url).pathname, row);
+            }
+        }
+        let lang = "zh-TW";
+        function attribute(node, name, english) {
+            if (!originalAttributes.has(node)) originalAttributes.set(node, new Map());
+            const original = originalAttributes.get(node);
+            if (!original.has(name)) original.set(name, node.getAttribute(name));
+            const value = lang === "en" ? english : original.get(name);
+            if (value === null) node.removeAttribute(name);
+            else node.setAttribute(name, value);
+        }
+        function refresh(widget) {
+            for (const link of widget.querySelectorAll("a")) {
+                const href = originalUrls.get(link) || link.getAttribute("href");
+                if (!href || link.hasAttribute("hreflang") || link.hasAttribute("download")) continue;
+                let url;
+                try { url = new URL(href, location.href); } catch { continue; }
+                const row = url.origin === location.origin && byPath.get(url.pathname);
+                if (!row) continue;
+                originalUrls.set(link, href);
+                const edition = lang === "en" ? row.en : row.zh;
+                link.removeAttribute("target"); // Blogger opens popular-post thumbnails separately by default.
+                if (!validEdition(edition)) {
+                    link.removeAttribute("href");
+                    continue;
+                }
+                const target = new URL(edition.url);
+                target.search = url.search;
+                target.hash = url.hash;
+                link.href = target.href;
+                if (!validEdition(row.en)) continue;
+                if (!link.childElementCount && link.textContent.trim()) localize(link, row.en.title, lang);
+                const image = link.querySelector("img");
+                if (image) attribute(image, "alt", row.en.title);
+                if (link.hasAttribute("title")) attribute(link, "title", row.en.title);
+                if (image?.hasAttribute("title")) attribute(image, "title", row.en.title);
+                const snippet = link.closest(".post-summary, .item-content")?.querySelector("p, .item-snippet");
+                if (snippet) localize(snippet, row.en.description, lang);
+            }
+        }
+        for (const widget of widgets) {
+            // Blogger can insert archive links after the reader expands a month.
+            new MutationObserver(changes => {
+                if (changes.some(change => [...change.addedNodes].some(node => node.nodeType === 1))) refresh(widget);
+            }).observe(widget, { childList: true, subtree: true });
+        }
+        return next => {
+            lang = next;
+            widgets.forEach(refresh);
+        };
+    }
+
     function validEdition(edition) {
         if (!edition?.title || !edition.url) return false;
         try { return new URL(edition.url, location.href).origin === location.origin; }
@@ -129,13 +189,16 @@
             const nav = document.querySelector("#Blog1 " + articleNav);
             const body = nav?.closest(bodySelector);
             if (!body) return;
+            const localizeWidgets = widgetLanguage(catalog(document) || []);
             let latest = language(nav.dataset.rzLang);
+            localizeWidgets(latest);
             updateMenu(latest, "");
             const observer = new MutationObserver(() => {
                 const current = body.querySelector(articleNav);
                 if (!current || language(current.dataset.rzLang) === latest) return;
                 latest = language(current.dataset.rzLang);
                 remember(latest);
+                localizeWidgets(latest);
                 updateMenu(latest, "");
             });
             observer.observe(body, { childList: true });
@@ -224,6 +287,7 @@
     }
 
     function installList(native, rows, url) {
+        const localizeWidgets = widgetLanguage(rows);
         const requested = label(url);
         const tag = category(requested)?.id || requested;
         const nativePosts = new Map();
@@ -434,6 +498,7 @@
                 button.setAttribute("aria-pressed", String(value === lang));
                 button.style.fontWeight = value === lang ? "bold" : "normal";
             }
+            localizeWidgets(lang);
             updateMenu(lang, requested);
             if (old === lang) return;
             const target = isEnglish ? cards.get(id) : nativePosts.get(id);

@@ -139,9 +139,9 @@ On the surface, this essay is about tools and decisions. Underneath is a questio
 ---
 
 > ### 🔗 Context and further reading
-> * **Epistemological origins:** [When AGI Can Do Anything, How Can It Offer Guidance That Fits You? The Values and Origins of Rhyzarca](https://blog.rhyzarca.com/2026/09/agi-rhyzarca_01235952759.html)
-> * **An anchor in human values:** [From Information Arbitrage to a Shared Cognitive Good: When AGI Takes Over Production, How Can We Live Out Our Irreplaceable Human Value?](https://blog.rhyzarca.com/2026/09/agi_0896037257.html)
-> * **A closer look at decision-making:** [A Society Where BCI and AGI Share Governance and Production: As Information Gaps Lose Their Power and Disclosure Rises, What System Might Emerge?](https://blog.rhyzarca.com/2026/09/bci-agi_0874824434.html)
+> * **Epistemological origins:** [When AGI Can Do Anything, How Can It Offer Guidance That Fits You? The Values and Origins of Rhyzarca](https://blog.rhyzarca.com/p/rhyzarca-origin-and-value-en.html)
+> * **An anchor in human values:** [From Information Arbitrage to a Shared Cognitive Good: When AGI Takes Over Production, How Can We Live Out Our Irreplaceable Human Value?](https://blog.rhyzarca.com/p/agi-and-human-value-en.html)
+> * **A closer look at decision-making:** [A Society Where BCI and AGI Share Governance and Production: As Information Gaps Lose Their Power and Disclosure Rises, What System Might Emerge?](https://blog.rhyzarca.com/p/bci-agi-civilization-en.html)
 
 ---
 

@@ -178,8 +178,8 @@ When a person faces growing pains or a society faces a difficult transition, why
 ---
 
 > ### 🔗 Intellectual context and further reading
-> * **Institutional architecture**: [As AGI becomes a cognitive giant and humans gradually leave the labor force, what kind of intelligence will society need?](https://blog.rhyzarca.com/2026/09/agi_01025053811.html)
-> * **Sovereign algorithms in practice**: [From Information Arbitrage to a Cognitive Commons: When AGI Takes Over Production, How Can People Realize Their Irreplaceable Value?](https://blog.rhyzarca.com/2026/09/agi_0896037257.html)
+> * **Institutional architecture**: [As AGI becomes a cognitive giant and humans gradually leave the labor force, what kind of intelligence will society need?](https://blog.rhyzarca.com/p/agi-and-human-governance-en.html)
+> * **Sovereign algorithms in practice**: [From Information Arbitrage to a Cognitive Commons: When AGI Takes Over Production, How Can People Realize Their Irreplaceable Value?](https://blog.rhyzarca.com/p/agi-and-human-value-en.html)
 > * **Systems ontology**: *The Epistemic Ledger: Proof of Personal Existence and an Anchor for Sovereignty in the AI Age* (no public link currently available)
 
 ---

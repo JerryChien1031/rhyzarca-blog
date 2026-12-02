@@ -162,9 +162,9 @@ As humans with felt experience and a will of our own, will we become passive hos
 ---
 
 > ### 🔗 Context and Further Reading
-> * **The premise:** [Smart vs. Seasoned: When Gemini Notebook Gives AI an Expert’s Credentials, Options Begin with What We Know and Decisions Draw on Aptitude](https://blog.rhyzarca.com/2026/09/vs-gemini-notebook-ai_0285988393.html)
-> * **An engineering response (governance sandboxes):** [If AGI Is Destined to Become a Cognitive Giant and Humans Gradually Leave the Workforce, What Kind of Intelligence Will Society Need?](https://blog.rhyzarca.com/2026/09/agi_01025053811.html)
-> * **A thought experiment about civilization:** [Myths Were Never Detached from Reality: Technological Discontinuity, Read-Only Protocols, and an Ancient Engineering Thought Experiment About a Child at the Wheel](https://blog.rhyzarca.com/2026/09/blog-post_100.html)
+> * **The premise:** [Smart vs. Seasoned: When Gemini Notebook Gives AI an Expert’s Credentials, Options Begin with What We Know and Decisions Draw on Aptitude](https://blog.rhyzarca.com/p/intelligence-vs-insight-en.html)
+> * **An engineering response (governance sandboxes):** [If AGI Is Destined to Become a Cognitive Giant and Humans Gradually Leave the Workforce, What Kind of Intelligence Will Society Need?](https://blog.rhyzarca.com/p/agi-and-human-governance-en.html)
+> * **A thought experiment about civilization:** [Myths Were Never Detached from Reality: Technological Discontinuity, Read-Only Protocols, and an Ancient Engineering Thought Experiment About a Child at the Wheel](https://blog.rhyzarca.com/p/mythology-civilizational-models-en.html)
 
 ---
 

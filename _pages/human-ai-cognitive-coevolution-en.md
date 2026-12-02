@@ -574,9 +574,9 @@ That is the question of cognitive coevolution I want to take from Google RSI to 
 
 **Earlier public articles from Rhyzarca**
 
-- [Starting from the Unknown: When AI Organizes Expertise, Extends Its Tools, and Develops Requirements with People](https://blog.rhyzarca.com/2026/11/human-ai-mutual-growth.html)
-- [The Digital Tower of Babel: When AGI Becomes Civilization's Only Translator, How Can Rhyzarca Keep Knowledge Intelligible to Humans?](https://blog.rhyzarca.com/2026/09/agi-rhyzarca_0615099013.html)
-- [When AGI Becomes Civilization's Public Brain: Why Can Rhyzarca Exist?](https://blog.rhyzarca.com/2026/09/agi-rhyzarca_0627294882.html)
+- [Starting from the Unknown: When AI Organizes Expertise, Extends Its Tools, and Develops Requirements with People](https://blog.rhyzarca.com/p/human-ai-mutual-growth-en.html)
+- [The Digital Tower of Babel: When AGI Becomes Civilization's Only Translator, How Can Rhyzarca Keep Knowledge Intelligible to Humans?](https://blog.rhyzarca.com/p/digital-babel-sovereign-continuity-en.html)
+- [When AGI Becomes Civilization's Public Brain: Why Can Rhyzarca Exist?](https://blog.rhyzarca.com/p/agi-public-brain-en.html)
 
 ---
 

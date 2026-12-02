@@ -159,9 +159,9 @@ When a policy produces perfect resilience scores in a digital sandbox, how do we
 ---
 
 > ### 🔗 Context and Further Reading
-> * **Diagnosing the problem:** [Differences in Perspective and Social Debt: Why the Algorithmic Age Needs the Deep Empathy of AGI Servant Leadership](https://blog.rhyzarca.com/2026/09/agi_01727026394.html)
-> * **The hypothesis of a break in civilization:** [Myths Were Never Detached from Reality: Technological Discontinuity, Read-Only Protocols, and an Ancient Engineering Thought Experiment About a Child at the Wheel](https://blog.rhyzarca.com/2026/09/blog-post_100.html)
-> * **How the constitution would be implemented:** [A BCI × AGI Society of Shared Governance and Production: As Information Gaps Lose Their Force and Disclosure Rises, What Kind of System Might Emerge?](https://blog.rhyzarca.com/2026/09/bci-agi_0874824434.html)
+> * **Diagnosing the problem:** [Differences in Perspective and Social Debt: Why the Algorithmic Age Needs the Deep Empathy of AGI Servant Leadership](https://blog.rhyzarca.com/p/perspective-and-systemic-debt-en.html)
+> * **The hypothesis of a break in civilization:** [Myths Were Never Detached from Reality: Technological Discontinuity, Read-Only Protocols, and an Ancient Engineering Thought Experiment About a Child at the Wheel](https://blog.rhyzarca.com/p/mythology-civilizational-models-en.html)
+> * **How the constitution would be implemented:** [A BCI × AGI Society of Shared Governance and Production: As Information Gaps Lose Their Force and Disclosure Rises, What Kind of System Might Emerge?](https://blog.rhyzarca.com/p/bci-agi-civilization-en.html)
 
 ---
 

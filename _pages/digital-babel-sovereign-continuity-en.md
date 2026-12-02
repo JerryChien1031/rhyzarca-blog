@@ -25,7 +25,7 @@ translation_source_commit: ede1ad24a9e9373b214987c0dfd14e7e55e23509
 
 ### I. When knowledge is abundant, the ability to make sense of it becomes scarce
 
-In the preceding article, [When AGI Becomes Civilization’s Public Brain, Why Does Rhyzarca Have a Reason to Exist?](https://blog.rhyzarca.com/2026/09/agi-rhyzarca_0627294882.html), we posed the question from an individual’s perspective. If intelligence and reasoning become as cheap as utilities and anyone can call on a model hundreds of times smarter than themselves, what still belongs to “me”? The answer we arrived at lay outside the model: Memory, Experience, Intention, State and a cognitive history that can survive model replacements, platform failures and algorithm changes.
+In the preceding article, [When AGI Becomes Civilization’s Public Brain, Why Does Rhyzarca Have a Reason to Exist?](https://blog.rhyzarca.com/p/agi-public-brain-en.html), we posed the question from an individual’s perspective. If intelligence and reasoning become as cheap as utilities and anyone can call on a model hundreds of times smarter than themselves, what still belongs to “me”? The answer we arrived at lay outside the model: Memory, Experience, Intention, State and a cognitive history that can survive model replacements, platform failures and algorithm changes.
 
 Rhyzarca’s first core proposition is therefore **Empty Shell + Sovereign State**. We can use Claude today, Gemini tomorrow and a more powerful AGI the day after. A commercial platform must never be able to pack up and take a person’s memories, value judgments, cognitive development and authority to decide along with it. The model is a nervous system. The sovereign spine that carries “who I am” has to outlast it.
 
@@ -515,7 +515,7 @@ This is the central problem for the next article:
 
 ### 🔗 Intellectual context and further reading
 
-- Previous article: [When AGI Becomes Civilization’s Public Brain, Why Does Rhyzarca Have a Reason to Exist?](https://blog.rhyzarca.com/2026/09/agi-rhyzarca_0627294882.html)
+- Previous article: [When AGI Becomes Civilization’s Public Brain, Why Does Rhyzarca Have a Reason to Exist?](https://blog.rhyzarca.com/p/agi-public-brain-en.html)
 - JetBrains Research: [How Much Code Do Developers Really Let Agents Write?](https://blog.jetbrains.com/research/2026/08/how-much-code-do-developers-really-let-agents-write/)
 - Anthropic Research: [Agentic coding and persistent returns to expertise](https://www.anthropic.com/research/claude-code-expertise)
 - Addy Osmani: [The Intent Debt](https://addyosmani.com/blog/intent-debt/)

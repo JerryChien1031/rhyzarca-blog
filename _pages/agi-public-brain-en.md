@@ -220,8 +220,8 @@ In the AGI era, what should a person defend, and how can we keep the very thing 
 
 > ### 🔗 Intellectual context and further reading
 > * **Back to the source.** *The Epistemic Ledger: Proof of Personal Existence and a Sovereign Anchor in the AI Era* (no public link currently available).
-> * **Where the idea began.** [When AGI Can Do Anything, How Can It Offer Guidance and Help That Suit You? The Value and Origins of Rhyzarca](https://blog.rhyzarca.com/2026/09/agi-rhyzarca_01235952759.html)
-> * **The wider governance picture.** [BCI × AGI Co-Governance and Common Ownership: As Information Gaps Lose Their Power and Information Becomes Public, What Social Order Will Emerge?](https://blog.rhyzarca.com/2026/09/bci-agi_0874824434.html)
+> * **Where the idea began.** [When AGI Can Do Anything, How Can It Offer Guidance and Help That Suit You? The Value and Origins of Rhyzarca](https://blog.rhyzarca.com/p/rhyzarca-origin-and-value-en.html)
+> * **The wider governance picture.** [BCI × AGI Co-Governance and Common Ownership: As Information Gaps Lose Their Power and Information Becomes Public, What Social Order Will Emerge?](https://blog.rhyzarca.com/p/bci-agi-civilization-en.html)
 
 ---
 
