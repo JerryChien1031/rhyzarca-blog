@@ -392,6 +392,15 @@
             (!archive || monthFormat.format(new Date(row.published)) === archive[1] + "-" + archive[2]));
         const entries = inCategory.filter(row => validEdition(row.en));
         const available = new Map(entries.map(row => [String(row.id), row]));
+        // A shared list chapter can open before any full articles are loaded,
+        // or on the mobile summary layout. Its permanent article has the target in the HTML.
+        const sharedChapter = /^#rz-list-(\d+)-(.+)$/.exec(url.hash);
+        if (sharedChapter && available.has(sharedChapter[1])) {
+            const article = new URL(available.get(sharedChapter[1]).en.url);
+            article.hash = sharedChapter[2];
+            location.replace(article.href);
+            return;
+        }
         const pageSize = 7;
         const totalPages = Math.max(1, Math.ceil(entries.length / pageSize));
         const requestedPage = Number(url.searchParams.get("rz-page"));
