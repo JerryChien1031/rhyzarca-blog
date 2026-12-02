@@ -9,9 +9,10 @@
     const articleNav = "nav[data-rz-article][data-rz-lang]";
     const bodySelector = ".post-body, .entry-content";
     const labelPath = /^\/search\/label\/([^/]+)\/?$/;
+    const archivePath = /^\/(\d{4})\/(0[1-9]|1[0-2])\/?$/;
     const language = value => /^en(?:-|$)/i.test(value || "") ? "en" : "zh-TW";
     const isList = url => url.origin === location.origin &&
-        (url.pathname === "/" || labelPath.test(url.pathname) ||
+        (url.pathname === "/" || labelPath.test(url.pathname) || archivePath.test(url.pathname) ||
         (/^\/search\/?$/.test(url.pathname) && !url.searchParams.has("q")));
 
     function remembered() {
@@ -103,6 +104,83 @@
         if (!originalMenuText.has(node)) originalMenuText.set(node, node.textContent);
         const text = lang === "en" ? english : originalMenuText.get(node);
         if (node.textContent !== text) node.textContent = text;
+    }
+
+    // Translate only the theme's own text nodes. Blogger embeds links, counts
+    // and form controls beside these labels, and they must survive a round trip.
+    function listChrome() {
+        const brand = "Rhyzarca Blog - 認知、價值觀、選擇變化的記錄";
+        const englishBrand = "Rhyzarca Blog — A Record of Changing Ideas, Values, and Choices";
+        const labels = new Map(Object.entries({
+            [brand]: englishBrand, "搜尋此網誌": "Search this blog", "關於我": "About me",
+            "關於 Jerry Chien": "About Jerry Chien", "舉報濫用": "Report abuse",
+            "標籤": "Labels", "網誌封存": "Blog archive", "精選文章": "Featured post",
+            "熱門文章": "Popular posts", "首頁": "Home", "(移至…)": "(Go to…)",
+            "查看網絡版本": "View desktop version", "查看流動版": "View mobile version",
+            "訂閱：": "Subscribe to: ", "文章 (Atom)": "Posts (Atom)", "返回首頁": "Back to home",
+            "GitHub 原始碼": "Source on GitHub", "Atom RSS 訂閱": "Subscribe to the Atom feed",
+            "本站文章思想與分錄依據": "Ideas and entries on this blog are licensed under ",
+            "條款釋出。": ".",
+            "所有認知軌跡皆具備確定性版本溯源與主權防禦邊界。":
+                "Each record of how an idea developed can be traced to a specific version and has defined boundaries of control.",
+        }));
+        const month = new Intl.DateTimeFormat("en", { month: "long", timeZone: "UTC" });
+        const changes = [];
+        const attributes = [];
+        function attribute(node, name, translated) {
+            attributes.push([node, name, node.getAttribute(name), translated]);
+        }
+        const regions = document.querySelectorAll("#Header1 .title, .widget > h2, .widget.Profile .profile-link, " +
+            ".report_abuse, .widget.BlogArchive .archivedate > a, .widget.PageList option, " +
+            "#Blog1 .feed-links, .mobile-desktop-link, .blog-mobile-link, #rhyzarca-footer .footer-license, " +
+            "#rhyzarca-footer .footer-links, .widget.Profile .profile-textblock");
+        for (const region of regions) {
+            const walker = document.createTreeWalker(region, NodeFilter.SHOW_TEXT);
+            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                const source = node.data.trim();
+                if (!source) continue;
+                let translated = labels.get(source);
+                const date = source.match(/^(\d{1,2})月\s*(\d{4})$/);
+                if (date && +date[1] >= 1 && +date[1] <= 12) {
+                    translated = month.format(Date.UTC(+date[2], +date[1] - 1)) + " " + date[2];
+                }
+                if (region.matches(".profile-textblock") && source.startsWith("Jerry Chien｜AI系統架構師")) {
+                    translated = "Jerry Chien is an AI systems architect who studies the Sovereign State Layer for individuals " +
+                        "and how people and AI can share governance. As computing power becomes a commodity and models change " +
+                        "rapidly, he argues that human judgment draws its value from real-world constraints, the weight people " +
+                        "give competing values, and the way their thinking changes over time.";
+                }
+                if (translated) changes.push([node, node.data, translated]);
+            }
+        }
+        const search = document.querySelector(".widget.BlogSearch input.gsc-search-button");
+        if (search) attribute(search, "value", "Search");
+        const input = document.querySelector(".widget.BlogSearch input[name=q]");
+        if (input) attribute(input, "aria-label", "Search this blog");
+        attribute(document.documentElement, "lang", "en");
+        for (const link of document.querySelectorAll("#Header1 .title a[href], .widget.PageList a[href], " +
+                ".widget.Label a[href], .widget.BlogArchive .archivedate > a[href], .footer-links a[href], " +
+                ".mobile-desktop-link a[href], .blog-mobile-link a[href], " +
+                ".widget.PageList option[value]")) {
+            const key = link.tagName === "OPTION" ? "value" : "href";
+            const path = link.getAttribute(key);
+            if (!path) continue;
+            const dest = new URL(path, location.href);
+            if (!isList(dest)) continue;
+            dest.searchParams.set("lang", "en");
+            attribute(link, key, dest.href);
+        }
+        const title = document.title;
+        return lang => {
+            const en = lang === "en";
+            changes.forEach(([node, original, translated]) => { node.data = en ? translated : original; });
+            for (const [node, key, original, translated] of attributes) {
+                const value = en ? translated : original;
+                if (value === null) node.removeAttribute(key);
+                else node.setAttribute(key, value);
+            }
+            document.title = en ? title.replace(brand, englishBrand) : title;
+        };
     }
 
     function widgetLanguage(rows) {
@@ -288,8 +366,12 @@
 
     function installList(native, rows, url) {
         const localizeWidgets = widgetLanguage(rows);
+        const localizeChrome = listChrome();
+        const mobile = document.body.classList.contains("mobile") || !!native.querySelector(".mobile-post-outer");
+        const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "full", timeZone: "Asia/Taipei" });
         const requested = label(url);
         const tag = category(requested)?.id || requested;
+        const archive = url.pathname.match(archivePath);
         const nativePosts = new Map();
         const byPath = new Map(rows.map(row => [new URL(row.zh.url, url).pathname, String(row.id)]));
         for (const post of native.querySelectorAll(".post-outer, .mobile-post-outer")) {
@@ -301,7 +383,12 @@
         }
         // Blogger's native cursors can skip older Posts. English pages use every
         // verified edition in the catalog, in publication order, after label filtering.
-        const inCategory = rows.filter(row => !tag || row.categories.includes(tag) || row.labels.includes(tag));
+        const monthFormat = new Intl.DateTimeFormat("en-CA", {
+            year: "numeric", month: "2-digit", timeZone: "Asia/Taipei",
+        });
+        const inCategory = rows.filter(row =>
+            (!tag || row.categories.includes(tag) || row.labels.includes(tag)) &&
+            (!archive || monthFormat.format(new Date(row.published)) === archive[1] + "-" + archive[2]));
         const entries = inCategory.filter(row => validEdition(row.en));
         const available = new Map(entries.map(row => [String(row.id), row]));
         const pageSize = 7;
@@ -316,7 +403,7 @@
 
         function englishPageUrl(number) {
             // Only the native Chinese pager may carry Blogger's date cursors.
-            const page = new URL(requested ? url.pathname : "/", url);
+            const page = new URL(requested || archive ? url.pathname : "/", url);
             if (url.searchParams.has("m")) page.searchParams.set("m", url.searchParams.get("m"));
             page.searchParams.set("lang", "en");
             if (number > 1) page.searchParams.set("rz-page", String(number));
@@ -327,16 +414,20 @@
         controls.setAttribute("aria-label", "列表語言 / List language");
         controls.style.cssText = "display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin:.6rem 0 1.2rem";
         const english = el("section");
+        english.className = "blog-posts hfeed";
         english.dataset.rzEnglishList = "";
         english.lang = "en";
         english.setAttribute("aria-label", "Articles");
         const pager = native.parentNode.querySelector(":scope > .blog-pager");
-        if (pager && nativePosts.size) repairNativePager(pager, inCategory, [...nativePosts.keys()], url);
+        if (pager && nativePosts.size && !archive) repairNativePager(pager, inCategory, [...nativePosts.keys()], url);
         const originalDisplay = new Map();
         const cards = new Map();
         const buttons = new Map();
         let current = "zh-TW";
         let request;
+        let observer;
+        let readingAnchor;
+        let pending = new Map();
         let readingId;
         let savedPoint;
 
@@ -354,11 +445,71 @@
                 // has reached the bottom. A visible source B still takes precedence.
                 const id = reading && reading.bottom > 0 && reading.top < innerHeight ? readingId :
                     nearest() || (current === "en" && pageNumber > 1 ? cards.keys().next().value : null);
-                change(lang, id, false);
+                change(lang, id);
             });
             buttons.set(lang, button);
             controls.append(button);
         }
+        function dateGroup(stamp, label) {
+            const group = el("div");
+            group.className = mobile ? "mobile-date-outer date-outer" : "date-outer";
+            if (label) {
+                const header = el(mobile ? "div" : "h2");
+                header.className = "date-header";
+                const span = el("span");
+                const date = el("time", label);
+                date.dateTime = stamp;
+                span.append(date);
+                header.append(span);
+                group.append(header);
+            }
+            english.append(group);
+            if (mobile) return group;
+            const posts = el("div");
+            posts.className = "date-posts";
+            group.append(posts);
+            return posts;
+        }
+
+        function makeEntry(row) {
+            const id = String(row.id);
+            const outer = el("article");
+            outer.dataset.rzListArticle = id;
+            const link = el("a");
+            link.href = row.en.url;
+            link.hreflang = "en";
+            const heading = el("h3");
+            const body = el("div");
+            if (mobile) {
+                outer.className = "mobile-post-outer";
+                heading.className = "mobile-index-title entry-title";
+                heading.textContent = row.en.title;
+                const arrow = el("div", "›");
+                arrow.className = "mobile-index-arrow";
+                arrow.setAttribute("aria-hidden", "true");
+                const contents = el("div");
+                contents.className = "mobile-index-contents";
+                body.className = "post-body";
+                body.textContent = row.en.description;
+                contents.append(body);
+                link.append(heading, arrow, contents);
+                outer.append(link);
+            } else {
+                outer.className = "post-outer";
+                const post = el("div");
+                post.className = "post hentry uncustomized-post-template";
+                heading.className = "post-title entry-title";
+                link.textContent = row.en.title;
+                heading.append(link);
+                body.className = "post-body entry-content";
+                body.append(el("p", row.en.description));
+                post.append(heading, body);
+                outer.append(post);
+            }
+            cards.set(id, outer);
+            return outer;
+        }
+
         function renderPage(number) {
             if (pageNumber === number) return;
             pageNumber = number;
@@ -366,25 +517,13 @@
             english.replaceChildren();
             if (tag) english.append(el("h2", category(tag)?.english || tag));
             const offset = (number - 1) * pageSize;
+            let group;
+            let previousDate;
             for (const row of entries.slice(offset, offset + pageSize)) {
-                const id = String(row.id);
-                const card = el("article");
-                card.dataset.rzListArticle = id;
-                card.style.cssText = "margin:1.2rem 0 2rem;overflow-wrap:anywhere";
-                const heading = el("h3");
-                const link = el("a", row.en.title);
-                link.href = row.en.url;
-                link.hreflang = "en";
-                heading.append(link);
-                card.append(heading);
-                if (row.published) {
-                    const stamp = el("time", String(row.published).slice(0, 10));
-                    stamp.dateTime = row.published;
-                    card.append(stamp);
-                }
-                if (row.en.description) card.append(el("p", row.en.description));
-                english.append(card);
-                cards.set(id, card);
+                const date = dateFormat.format(new Date(row.published));
+                if (mobile || date !== previousDate) group = dateGroup(row.published, date !== previousDate ? date : "");
+                group.append(makeEntry(row));
+                previousDate = date;
             }
             if (!entries.length) english.append(el("p", "No English articles on this page."));
             if (totalPages > 1) {
@@ -438,36 +577,121 @@
             window.scrollBy({ top: top + point.fraction * (bottom - top) - 75, behavior: "instant" });
         }
 
-        async function expand(id, point) {
+        function entryFooter(row, doc, post) {
+            const footer = el("footer");
+            footer.className = "post-footer";
+            const line = el("div");
+            line.className = "post-footer-line post-footer-line-1";
+            const permalink = el("a", dateFormat.format(new Date(row.published)));
+            permalink.href = row.en.url;
+            line.append(permalink);
+            if (doc.getElementById("comments")) {
+                const comments = el("a", "Comments");
+                comments.href = row.en.url + "#comments";
+                line.append(" · ", comments);
+            }
+            const shares = { email: "Email", blog: "BlogThis!", twitter: "X", facebook: "Facebook", pinterest: "Pinterest" };
+            for (const source of post?.querySelectorAll(".post-footer a.share-button[href]") || []) {
+                const dest = new URL(source.getAttribute("href"), row.en.url);
+                const target = dest.searchParams.get("target");
+                if (dest.origin !== "https://www.blogger.com" || !dest.pathname.startsWith("/share-page/") ||
+                    !Object.hasOwn(shares, target)) continue;
+                const share = el("a", shares[target]);
+                share.href = dest.href;
+                share.target = "_blank";
+                share.rel = "noopener noreferrer";
+                share.setAttribute("aria-label", "Share via " + shares[target]);
+                line.append(" · ", share);
+            }
+            footer.append(line);
+            if (row.labels.length) {
+                const tags = el("div", "Labels: ");
+                tags.className = "post-footer-line post-labels";
+                row.labels.forEach((tag, index) => {
+                    const link = el("a", category(tag)?.english || tag);
+                    link.href = "/search/label/" + encodeURIComponent(tag) + "?lang=en";
+                    link.rel = "tag";
+                    if (index) tags.append(", ");
+                    tags.append(link);
+                });
+                footer.append(tags);
+            }
+            return footer;
+        }
+
+        async function loadBody(id, signal) {
             const row = available.get(id);
             const card = cards.get(id);
-            const controller = new AbortController();
-            request = controller;
             try {
-                const result = await fetch(row.en.url, { credentials: "same-origin", signal: controller.signal });
-                if (!result.ok || new URL(result.url).pathname !== new URL(row.en.url, url).pathname) return;
+                const result = await fetch(row.en.url, { credentials: "same-origin", signal });
+                const destination = new URL(result.url);
+                if (!result.ok || destination.origin !== location.origin ||
+                    destination.pathname !== new URL(row.en.url).pathname) return;
                 const doc = new DOMParser().parseFromString(await result.text(), "text/html");
-                const nav = [...doc.querySelectorAll(articleNav)].find(n =>
+                const nav = [...doc.querySelectorAll("#Blog1 " + articleNav)].find(n =>
                     n.dataset.rzArticle === id && language(n.dataset.rzLang) === "en" &&
                     [...n.querySelectorAll("a[href][hreflang]")].some(link =>
                         language(link.hreflang) === "zh-TW" &&
-                        new URL(link.getAttribute("href"), result.url).pathname === new URL(row.zh.url, url).pathname));
-                const body = nav?.closest(bodySelector);
-                if (!body || controller.signal.aborted || current !== "en") return;
-                body.querySelectorAll("script").forEach(script => script.remove());
-                const reader = document.importNode(body, true);
-                reader.removeAttribute("id");
+                        new URL(link.getAttribute("href"), result.url).href === row.zh.url));
+                const edition = nav?.closest('[data-rz-edition-body][lang="en"]');
+                if (!edition || signal.aborted || current !== "en" || cards.get(id) !== card) return;
+                edition.querySelectorAll("script").forEach(script => script.remove());
+                const reader = document.importNode(edition, true);
                 reader.dataset.rzExpanded = "";
-                const stay = card.getBoundingClientRect().top < innerHeight &&
-                    card.getBoundingClientRect().bottom > 0;
-                card.append(reader);
-                if (stay && point) align(reader, point);
+                const images = [...reader.querySelectorAll("img")];
+                images.slice(1).forEach(image => { image.loading = "lazy"; });
+                const body = card.querySelector(bodySelector);
+                body.replaceChildren(reader);
+                body.after(entryFooter(row, doc, nav.closest(".post")));
+                return body;
             } catch { /* The card still links directly to this article's English edition. */ }
         }
 
-        function change(lang, id, inside, persist = true) {
+        function expand(id) {
+            const existing = cards.get(id)?.querySelector("[data-rz-expanded]");
+            if (existing) return Promise.resolve(existing.parentNode);
+            if (!pending.has(id)) pending.set(id, loadBody(id, request.signal));
+            return pending.get(id);
+        }
+
+        function showBodies(id, point) {
+            if (mobile || !cards.size) return;
+            const first = cards.has(id) ? id : cards.keys().next().value;
+            request = new AbortController();
+            const signal = request.signal;
+            const anchor = point ? { id: first, point } : null;
+            readingAnchor = anchor;
+            expand(first).then(body => {
+                if (signal.aborted) return;
+                if (body && anchor && readingAnchor === anchor) {
+                    align(body, point);
+                    const cover = body.querySelector("img");
+                    if (cover && !cover.complete) cover.addEventListener("load", () => {
+                        if (readingAnchor === anchor && !signal.aborted) align(body, point);
+                    }, { once: true, signal });
+                }
+            });
+            if (!("IntersectionObserver" in window)) {
+                for (const key of cards.keys()) expand(key);
+                return;
+            }
+            observer = new IntersectionObserver(items => {
+                if (signal.aborted) return;
+                for (const item of items) {
+                    if (!item.isIntersecting) continue;
+                    observer.unobserve(item.target);
+                    expand(item.target.dataset.rzListArticle);
+                }
+            }, { rootMargin: "200px" });
+            for (const [key, card] of cards) if (key !== first) observer.observe(card);
+        }
+
+        for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+            window.addEventListener(event, () => { readingAnchor = null; }, { passive: true });
+        }
+
+        function change(lang, id, persist = true) {
             if (persist) remember(lang);
-            if (current !== lang) request?.abort();
             const old = current;
             const previous = old === "en" ? cards.get(id) : nativePosts.get(id);
             const source = previous?.querySelector(bodySelector);
@@ -477,6 +701,12 @@
                 savedPoint = point;
             }
             const isEnglish = lang === "en";
+            if (old !== lang) {
+                observer?.disconnect();
+                request?.abort();
+                pending = new Map();
+                readingAnchor = null;
+            }
             if (!isEnglish && old === "en" && id && !nativePosts.has(id) && available.has(id)) {
                 location.assign(available.get(id).zh.url);
                 return;
@@ -500,6 +730,7 @@
             }
             localizeWidgets(lang);
             updateMenu(lang, requested);
+            localizeChrome(lang);
             if (old === lang) return;
             const target = isEnglish ? cards.get(id) : nativePosts.get(id);
             if (target) {
@@ -510,8 +741,7 @@
                     if (restore && targetBody) align(targetBody, restore);
                 }
             }
-            if (isEnglish && (inside || point) && target) expand(id, point);
-            if (!isEnglish) english.querySelectorAll("[data-rz-expanded]").forEach(node => node.remove());
+            if (isEnglish) showBodies(id, point);
         }
 
         // This must run before the article reader's bubbling handler. One action in
@@ -531,7 +761,7 @@
             if (to.origin !== location.origin || to.pathname !== new URL(expected.url, url).pathname) return;
             event.preventDefault();
             event.stopPropagation();
-            change(next, id, true);
+            change(next, id);
         }, true);
 
         // Explicit language and page in a shared URL also work without storage.
@@ -540,9 +770,9 @@
             const choice = new URL(location.href).searchParams.get("lang");
             return choice === "en" || choice === "zh-TW" ? choice : remembered();
         }
-        change(urlLanguage(), null, false, false);
+        change(urlLanguage(), null, false);
         window.addEventListener("pageshow", event => {
-            if (event.persisted && urlLanguage() !== current) change(urlLanguage(), nearest(), false, false);
+            if (event.persisted && urlLanguage() !== current) change(urlLanguage(), nearest(), false);
         });
     }
 
