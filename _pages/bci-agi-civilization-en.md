@@ -1,4 +1,6 @@
 ---
+blogger_page_id: '5129993014389824906'
+blogger_page_url: https://blog.rhyzarca.com/p/bci-agi-civilization-en.html
 description: As the marginal cost of inference approaches zero, so do the returns
   from exploiting information gaps. This proposal for a digital constitution grounds
   public decisions in energy infrastructure, immersive governance simulations, and

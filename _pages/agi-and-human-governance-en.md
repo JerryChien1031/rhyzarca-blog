@@ -1,4 +1,6 @@
 ---
+blogger_page_id: '5364184559393871209'
+blogger_page_url: https://blog.rhyzarca.com/p/agi-and-human-governance-en.html
 description: Reasoning is becoming a commodity. The future turns on the institutions
   that constrain AGI. From the case against single-score objectives and the separation
   of proposal from judgment to governance sandboxes and the moral veto of the twenty-watt

@@ -1,4 +1,6 @@
 ---
+blogger_page_id: '5936160379962221660'
+blogger_page_url: https://blog.rhyzarca.com/p/agi-and-human-value-en.html
 description: As inference and expertise become commodities, the class barriers built
   on unequal access to information begin to crumble. Starting from first principles,
   this essay argues for opening up knowledge, raising society’s collective understanding,

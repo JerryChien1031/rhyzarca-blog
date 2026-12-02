@@ -1,4 +1,6 @@
 ---
+blogger_page_id: '4460862406695464260'
+blogger_page_url: https://blog.rhyzarca.com/p/claude-codex-harness-engineering-en.html
 description: How Claude Code and Codex share an engineering contract, coordinate native
   workers through MCP, track work in a persistent graph, and manage cooperative write
   claims. Real incidents show how recovery works and what the acceptance evidence

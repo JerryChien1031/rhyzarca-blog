@@ -1,4 +1,6 @@
 ---
+blogger_page_id: '2013580267568497999'
+blogger_page_url: https://blog.rhyzarca.com/p/agi-public-brain-en.html
 description: When reasoning power and expertise are as cheap as utilities, the question
   is how that intelligence can belong to you. Rhyzarca’s four layers separate compute
   from state to give individuals a digital deed they can keep in an AGI civilization.
