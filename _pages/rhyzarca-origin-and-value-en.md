@@ -1,4 +1,6 @@
 ---
+blogger_page_id: '8230229463543043343'
+blogger_page_url: https://blog.rhyzarca.com/p/rhyzarca-origin-and-value-en.html
 description: As models turn over and compute becomes a commodity, AI's statistically
   optimal answer can miss the reality of an individual's life. Guidance depends on
   understanding a person's constraints, trade-offs, and evolving understanding. That

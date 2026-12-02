@@ -1,4 +1,6 @@
 ---
+blogger_page_id: '6811811467713178904'
+blogger_page_url: https://blog.rhyzarca.com/p/digital-babel-sovereign-continuity-en.html
 description: If AGI becomes civilization’s only translator, our accumulated comprehension
   debt will come due. Rhyzarca proposes a continuity layer for a dual-stack civilization
   that gives people a path back to the underlying knowledge and leaves room for future

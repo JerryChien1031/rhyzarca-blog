@@ -1,4 +1,6 @@
 ---
+blogger_page_id: '6625970636474787761'
+blogger_page_url: https://blog.rhyzarca.com/p/intelligence-vs-insight-en.html
 description: Why do we keep going in circles at a turning point in life? Gemini Notebook
   can give AI access to expert experience. What looks possible depends on our own
   understanding, and the final trade-off calls on a judgment that is ours by birth.

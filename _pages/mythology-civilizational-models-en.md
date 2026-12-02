@@ -1,4 +1,6 @@
 ---
+blogger_page_id: '4685813113570212932'
+blogger_page_url: https://blog.rhyzarca.com/p/mythology-civilizational-models-en.html
 description: How could ancient civilizations calculate precession and stack millions
   of tons of stone, yet live in mud-brick houses and explain the world through myth?
   A thought experiment in inherited technology explores read-only maintenance and

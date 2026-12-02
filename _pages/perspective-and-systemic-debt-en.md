@@ -1,4 +1,6 @@
 ---
+blogger_page_id: '9021387248778303425'
+blogger_page_url: https://blog.rhyzarca.com/p/perspective-and-systemic-debt-en.html
 description: “Everyone is making the right decision at the time.” Looking back, that
   is where empathy begins. Looking ahead, it is an engine of systemic debt. What can
   a cropped image of the last bus, Taiwan’s housing market, the records of imperial

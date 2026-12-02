@@ -1,8 +1,8 @@
 ---
-blogger_published_at: '2026-11-28T09:09:37.019+08:00'
 blogger_permalink_slug: human-ai-cognitive-coevolution
 blogger_post_id: '4935268400292180031'
 blogger_post_url: https://blog.rhyzarca.com/2026/11/human-ai-cognitive-coevolution.html
+blogger_published_at: '2026-11-28T09:09:37+08:00'
 categories:
 - insights
 date: 2026-11-28 03:59:00 +0800
