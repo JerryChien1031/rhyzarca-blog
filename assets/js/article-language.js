@@ -9,6 +9,7 @@
 
     const requests = new WeakMap();
     const historyEntries = new Map();
+    let endPositionRepair = () => {};
     let activeHistoryId;
     let nextId = 0;
 
@@ -28,6 +29,13 @@
         const nav = body.querySelector(marker);
         const inset = Math.max(0, Math.min(innerHeight / 2, nav?.getBoundingClientRect().height || 0)) + 8;
         const points = [body, ...body.querySelectorAll("h2,h3,h4")];
+        // A reader can see the next heading just below the sticky control.
+        // Use its screen position directly instead of estimating progress in the previous section.
+        const close = points.flatMap((node, index) => {
+            const y = node.getBoundingClientRect().top;
+            return index && Math.abs(y - inset) <= Math.min(150, innerHeight / 5) ? [{ index, y }] : [];
+        }).sort((a, b) => Math.abs(a.y - inset) - Math.abs(b.y - inset))[0];
+        if (close) return close;
         const index = points.findLastIndex(point => point.getBoundingClientRect().top <= inset);
         if (index < 0 || body.getBoundingClientRect().bottom < inset) return null;
         const top = points[index].getBoundingClientRect().top;
@@ -41,7 +49,8 @@
         if (!anchor) return;
         const top = anchor.getBoundingClientRect().top;
         const bottom = points[point.index + 1]?.getBoundingClientRect().top ?? body.getBoundingClientRect().bottom;
-        window.scrollBy({ top: top + point.ratio * (bottom - top) - point.inset, behavior: "instant" });
+        const delta = point.y !== undefined ? top - point.y : top + point.ratio * (bottom - top) - point.inset;
+        if (Math.abs(delta) > 0.5) window.scrollBy({ top: delta, behavior: "instant" });
     }
     function snapshot(body, nav, url, tabTitle, canonical) {
         const copy = body.cloneNode(true);
@@ -49,18 +58,61 @@
         copy.querySelector(marker).dataset.rzSelf = url.href;
         return { copy, title: nav.dataset.rzTitle, lang: nav.dataset.rzLang, url, tabTitle, canonical };
     }
-    function show(body, edition, standalone) {
+    function show(body, edition, standalone, point) {
+        endPositionRepair();
+        const fragment = edition.copy.cloneNode(true);
+        const sizes = new Map([...body.querySelectorAll("img")].filter(img =>
+            img.naturalWidth && img.naturalHeight).map(img => [img.src, [img.naturalWidth, img.naturalHeight]]));
+        for (const image of fragment.querySelectorAll("img")) {
+            const size = sizes.get(image.src);
+            if (size && !image.hasAttribute("width") && !image.hasAttribute("height")) {
+                image.width = size[0];
+                image.height = size[1];
+            }
+        }
+        // Native scroll anchoring and history restoration otherwise compete with
+        // the mapped position as Blogger lays out the replacement images and frames.
+        const root = document.documentElement;
+        const originalAnchor = root.style.overflowAnchor;
+        root.style.overflowAnchor = "none";
         const title = articleTitle(body);
         const link = title?.querySelector("a[href]");
         if (link) link.href = edition.url.href;
         if (edition.title && title) (link || title).textContent = edition.title;
-        body.replaceChildren(...edition.copy.cloneNode(true).childNodes);
+        body.replaceChildren(...fragment.childNodes);
         body.lang = edition.lang;
         if (standalone) {
             document.title = edition.tabTitle;
             const canonical = document.querySelector('link[rel="canonical"]');
             if (canonical && edition.canonical) canonical.href = edition.canonical;
         }
+        body.querySelector(marker + " a")?.focus({ preventScroll: true });
+        const controller = new AbortController();
+        const signal = controller.signal;
+        let frame;
+        const align = () => {
+            if (signal.aborted) return;
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => restore(body, point));
+        };
+        const observer = new ResizeObserver(align);
+        observer.observe(body);
+        const finish = () => {
+            controller.abort();
+            observer.disconnect();
+            cancelAnimationFrame(frame);
+            clearTimeout(timer);
+            root.style.overflowAnchor = originalAnchor;
+            endPositionRepair = () => {};
+        };
+        const timer = setTimeout(finish, 1800);
+        endPositionRepair = finish;
+        for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+            window.addEventListener(type, finish, { passive: true, capture: true, signal });
+        }
+        body.addEventListener("load", align, { capture: true, signal });
+        restore(body, point);
+        align();
     }
     function unavailable(nav) {
         let status = nav.querySelector("[role=status]");
@@ -97,6 +149,7 @@
             const edition = snapshot(sourceBody, target, to, doc.title,
                 doc.querySelector('link[rel="canonical"]')?.getAttribute("href"));
             if (standalone) {
+                history.scrollRestoration = "manual";
                 const current = activeHistoryId ?? ++nextId;
                 historyEntries.set(current, { body, point, edition: snapshot(body, nav, from,
                     document.title, document.querySelector('link[rel="canonical"]')?.href) });
@@ -105,9 +158,7 @@
                 historyEntries.set(activeHistoryId, { body, point, edition });
                 history.pushState({ [key]: activeHistoryId }, "", to);
             }
-            show(body, edition, standalone);
-            body.querySelector(marker + " a")?.focus({ preventScroll: true });
-            restore(body, point);
+            show(body, edition, standalone, point);
         } catch (error) {
             if (request.signal.aborted || !nav.isConnected) return;
             if (standalone) location.assign(to);
@@ -143,7 +194,6 @@
         const previous = historyEntries.get(activeHistoryId);
         if (previous) previous.point = excerptPosition(previous.body);
         activeHistoryId = id;
-        show(entry.body, entry.edition, true);
-        requestAnimationFrame(() => restore(entry.body, entry.point));
+        show(entry.body, entry.edition, true, entry.point);
     });
 })();
