@@ -1,4 +1,6 @@
 ---
+blogger_page_id: '3065096854846916044'
+blogger_page_url: https://blog.rhyzarca.com/p/two-ai-projects-human-judgment-en.html
 description: Two projects put AI to work on invoice review and interactive storytelling.
   A look at the engineering decisions, the evidence behind the results, and where
   human judgment mattered.
