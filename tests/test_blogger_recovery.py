@@ -8,6 +8,7 @@ from unittest.mock import Mock, patch
 
 import frontmatter
 from google.auth.exceptions import RefreshError
+from httplib2 import Response
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import blogger_api as api
@@ -89,6 +90,41 @@ class AuthorizationRecoveryTests(unittest.TestCase):
 
 
 class SyncFailureReportingTests(unittest.TestCase):
+    def test_jekyll_only_posts_skip_blogger_without_masking_other_404s(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            posts = root / '_posts'
+            posts.mkdir()
+            for name, post_id, flag in (
+                ('archived', '1', False), ('unpublished', None, False),
+                ('missing', '2', None), ('active', '3', 'false'),
+            ):
+                meta = {'title': name}
+                if flag is not None:
+                    meta['blogger_sync'] = flag
+                if post_id:
+                    meta.update(blogger_post_id=post_id, blogger_published_at='2026-08-16T14:00:00+08:00',
+                                blogger_post_url=f'https://blog.rhyzarca.com/2026/08/{name}.html')
+                (posts / f'{name}.md').write_text(frontmatter.dumps(frontmatter.Post('Body', **meta)), encoding='utf-8')
+
+            self.assertEqual({row['id'] for row in sync.load_catalog(root)}, {'2', '3'})
+            saved = {path: path.read_bytes() for path in posts.glob('*.md')}
+
+            def publish(*args, existing_post_id):
+                if existing_post_id == '2':
+                    raise sync.HttpError(Response({'status': '404'}), b'{}')
+
+            for prepare in (False, True):
+                with self.subTest(prepare=prepare), patch.object(sync, 'POSTS_DIR', str(posts)), \
+                        patch.object(sync, 'PAGES_DIR', str(root / '_pages')), \
+                        patch.object(sync, 'PROJECT_ROOT', folder), patch.object(sync.time, 'sleep'), \
+                        patch.object(sync, 'publish_post', side_effect=publish) as api_publish:
+                    failures = sync.sync_posts(Mock(), prepare=prepare)
+                    self.assertEqual(failures, [('missing.md', 'HttpError')])
+                    self.assertCountEqual([call.kwargs['existing_post_id'] for call in api_publish.call_args_list],
+                                          ['2', '3'])
+                    self.assertEqual(saved, {path: path.read_bytes() for path in saved})
+
     def test_partial_failure_continues_and_only_saves_successful_identity(self):
         with tempfile.TemporaryDirectory() as folder:
             failed = Path(folder) / 'failed.md'

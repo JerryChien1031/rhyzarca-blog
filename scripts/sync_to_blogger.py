@@ -8,7 +8,7 @@ import sys
 import frontmatter
 import re
 from markdown_parser import parse_and_convert
-from blog_language import load_catalog, verified_url
+from blog_language import blogger_post_enabled, load_catalog, verified_url
 from blogger_api import (
     get_blogger_service,
     BloggerAuthorizationError,
@@ -221,11 +221,20 @@ def sync_posts(service, *, prepare=False):
         return publish_files(service, md_files)
 
     # New Posts receive their API identity before the catalog is distributed.
-    new = [p for p in md_files if not frontmatter.load(p).get('blogger_post_id')]
+    eligible = []
+    new = []
+    for path in md_files:
+        post = frontmatter.load(path)
+        if not blogger_post_enabled(post):
+            print(f"略過 Blogger 同步：{os.path.basename(path)} (blogger_sync: false)")
+            continue
+        eligible.append(path)
+        if not post.get('blogger_post_id'):
+            new.append(path)
     failures = publish_files(service, new, load_catalog(PROJECT_ROOT)) if new else []
-    failures.extend(prepare_editions(service, md_files))
+    failures.extend(prepare_editions(service, eligible))
     blocked = {name for name, _ in failures}
-    ready = [p for p in md_files if os.path.basename(p) not in blocked]
+    ready = [p for p in eligible if os.path.basename(p) not in blocked]
     return failures + publish_files(service, ready, load_catalog(PROJECT_ROOT))
 
 
@@ -240,6 +249,8 @@ def publish_files(service, md_files, catalog=None):
             # 先讀取原始 Frontmatter 以取得 blogger_post_id
             with open(filepath, 'r', encoding='utf-8') as f:
                 raw_post = frontmatter.load(f)
+            if not blogger_post_enabled(raw_post):
+                continue
             blogger_post_id = raw_post.metadata.get('blogger_post_id')
 
             # 轉譯 HTML 與取得 Metadata

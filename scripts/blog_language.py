@@ -42,6 +42,11 @@ def timestamp(value):
     return date
 
 
+def blogger_post_enabled(metadata):
+    """Posts are eligible unless their YAML explicitly sets blogger_sync to false."""
+    return metadata.get('blogger_sync') is not False
+
+
 def load_catalog(root):
     """Only API-backed URLs are eligible. A source date is not a publication date."""
     root = Path(root)
@@ -55,7 +60,7 @@ def load_catalog(root):
         if post_id in sources:
             raise ValueError(f'Duplicate Blogger Post ID: {post_id}')
         sources.add(post_id)
-        if not meta.get('blogger_post_url') or not meta.get('blogger_published_at'):
+        if not blogger_post_enabled(meta) or not meta.get('blogger_post_url') or not meta.get('blogger_published_at'):
             continue
         published = meta['blogger_published_at']
         if not isinstance(published, str):

@@ -59,7 +59,7 @@ python -m pip install python-frontmatter Markdown beautifulsoup4 Pillow PyYAML
 python scripts/check_blog_article_contract.py --verify-conversion _posts/2026-12-03-machine-hermeneutics-tesla-mental-lab.md
 ```
 
-這項檢查可核對欄位、圖片與轉換後的 HTML。章節目錄由 Blogger 主題在瀏覽器中建立，須開啟實際文章頁，點選章節連結驗收。[文章結構與圖片契約](docs/blog-article-contract.md)
+這項檢查可核對欄位、圖片與轉換後的 HTML。發布器會把中文與英文目錄寫進各自的正文。驗稿時，在同一分頁切換語言並點選章節，核對落點。[文章結構與圖片契約](docs/blog-article-contract.md)
 
 ---
 
@@ -67,7 +67,7 @@ python scripts/check_blog_article_contract.py --verify-conversion _posts/2026-12
 
 自 2026-11-06 起，中文新稿在 Front Matter 的 `image` 填入首圖路徑，正文依序放置同一張首圖、圖說與 TL;DR。超過 5,000 字元的正文還需要一張位於後半段的收束圖。首度發布時，同步流程會保存 Blogger 核發的文章 ID。完整欄位、圖片規格與正式頁面驗收方式見[文章結構與圖片契約](docs/blog-article-contract.md)。
 
-待審草稿可放在 `_drafts/`。正式中文稿放在 `_posts/YYYY-MM-DD-title.md`，英文稿放在 `_pages/`；翻譯欄位、配對與導覽的維護方式見[雙語發文說明](docs/bilingual-articles.md)。
+正式中文稿放在 `_posts/YYYY-MM-DD-title.md`，英文稿放在 `_pages/`。定稿時從草稿移入對應位置，確認公開網址與配對後，清掉交付用副本。翻譯欄位與導覽方式見[雙語發文說明](docs/bilingual-articles.md)。
 
 文章分類依正文的**主要目的**決定，完整定義與逐篇對照見 [分類範圍與判斷規則](docs/blog-taxonomy.md)。`practice` 對外顯示「實作探索」：具體目標的可行性討論、設計、個人小品、團隊合作、單元測試、除錯、教學及未完成或失敗的嘗試皆可收錄；不要求已有成品。心得與觀點保留 `insights`。不得只因提到 AI、架構或程式就歸為實作，也不因第一人稱或尚在規劃而排除。先定主要入口，另一分類須有完整內容支撐；不用為合作方式、完成階段或專案名稱增加主分類。實作探索的正式分類代碼為 `practice`；`architecture`、`Architecture`、`build-log` 僅保留為舊網址別名，不另開第五類。
 
@@ -117,19 +117,40 @@ image: /assets/images/posts/YYYY-MM-DD-title_1.png
 
 ## 📂 目錄結構 (Project Structure)
 
-```text
-.
-├── _posts/                # 中文文章來源
-├── _pages/                # 英文全文與「關於我」等固定頁面
-├── _data/blog_categories.json  # 四種主分類的名稱與定義
-├── assets/                # 文章圖片、互動作品、樣式與閱讀介面腳本
-├── scripts/               # Markdown 轉換、文章檢查與 Blogger 同步
-├── .github/workflows/     # PR 檢查與正式同步流程
-├── docs/                  # 發文規範、雙語清冊與分類規則
-├── _config.yml            # Jekyll 設定
-├── categories.md          # Jekyll 分類頁
-└── index.html             # Jekyll 首頁
+| 路徑 | 用途與保留條件 |
+| --- | --- |
+| `.github/` | PR 檢查、Blogger 發布與授權狀態檢查。 |
+| `.gitignore` | 共用排除規則，涵蓋本機憑證、預覽、建置產物與執行日誌。 |
+| `AGENTS.md` | 工作樹所有權、提交及發布授權規則。 |
+| `README.md` | 專案介紹、發文入口與本表。 |
+| `_config.yml` | GitHub Pages 使用的 Jekyll 設定。 |
+| `_data/` | 供網站及工具共同讀取的分類資料。 |
+| `_drafts/` | 選用的編輯中草稿。只有需要共同審閱時才建立；收稿後移至正式位置。 |
+| `_pages/` | 英文全文，以及關於我、隱私、條款和工具說明等固定頁面。 |
+| `_posts/` | 中文文章的唯一發布來源，也保留有既有 Jekyll 永久網址的歷史文章。 |
+| `assets/` | 正文引用的圖片、互動作品、網站樣式與腳本。 |
+| `categories.md` | Jekyll 分類頁。 |
+| `docs/` | 發文規格、驗收程序、分類規則與雙語清冊。 |
+| `index.html` | Jekyll 首頁。 |
+| `scripts/` | Markdown 轉換、同步與維護工具。 |
+| `tests/` | 轉換、同步與儲存庫檢查的回歸測試。 |
+
+編輯中的私人原稿與候選圖片留在作者的素材庫。公開儲存庫的草稿即使沒有發布到 Blogger，也能從 GitHub 閱讀。Blogger 掃描 `_posts/` 和 `_pages/`，Jekyll 只有在預覽時指定 `--drafts` 才會渲染草稿。修訂已發表文章直接修改原檔；編輯分支併入後可刪除，另有未整合內容的分支應先核對內容歸屬。
+
+文章配圖沿用作者選定的格式。JPEG、PNG、WebP 或 SVG 均可按文章需要使用；只有選用的檔案才進入 `assets/images/posts/`，原檔與未採用構圖留在素材庫。移除圖片前須同時核對中英文來源。已停用 Blogger、仍有 Jekyll 永久網址的文章，在原檔標記 `blogger_sync: false` 並保留歷史 ID。
+
+新增頂層路徑時在本表寫明用途。提交前執行 `python scripts/check_repository.py`，檢查已納入 Git 的路徑、重複草稿及圖片引用。交付後在主工作樹執行以下指令，比對剛取得的遠端版本；若出現差異，依檔案內容和所有權逐項處理。
+
+```sh
+git fetch --prune origin
+python scripts/check_repository.py --local
 ```
+
+### Blogger 重新授權
+
+只有同步紀錄顯示授權失效、且已獲授權更換憑證時，才需要由部落格管理者重新登入。在儲存庫根目錄安裝 `google-auth-oauthlib`，將原 Google Cloud 專案的 Desktop OAuth client 放在 `scripts/client_secret.json`。`python scripts/reauthorize_blogger.py --check` 可先檢查設定，`python scripts/reauthorize_blogger.py` 會開啟瀏覽器，透過本機回呼接收並驗證新憑證。
+
+新憑證暫存在 `.local-preview/blogger-auth/pending-token.json`。管理者更新 GitHub Actions 的 `BLOGGER_TOKEN` 後，執行授權狀態檢查，確認成功便刪除這份待用檔。這個工具每次僅保留一份待用憑證，原本的 `scripts/token.json` 由管理者另行管理。[授權狀態檢查](https://github.com/JerryChien1031/rhyzarca-blog/actions/workflows/check_auth.yml)
 
 ---
 

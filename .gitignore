@@ -1,0 +1,14 @@
+# Local credentials
+.env
+.env.*
+token.json
+client_secret*.json
+
+# Local runtime, previews and generated site
+__pycache__/
+*.py[cod]
+.venv/
+.local-preview/
+/_site/
+/.jekyll-cache/
+/debug.log

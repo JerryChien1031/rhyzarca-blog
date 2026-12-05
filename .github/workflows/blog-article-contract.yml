@@ -1,22 +1,9 @@
-name: Validate New Blog Article Contract
+name: Validate Blog Repository and Article Contract
 
-# Read-only PR verification. Never uses Blogger credentials or publishes.
 on:
   pull_request:
-    paths:
-      - '_posts/**'
-      - 'assets/images/posts/**'
-      - 'docs/blog-article-contract.md'
-      - 'scripts/check_blog_article_contract.py'
-      - 'tests/test_blog_article_contract.py'
-      - '.github/workflows/blog-article-contract.yml'
-      - '_data/blog_categories.json'
-      - 'assets/js/blogger.js'
-      - 'categories.md'
-      - 'docs/blog-taxonomy.md'
-      - 'tests/test_blog_taxonomy.py'
-      - 'scripts/refresh_blog_cdn.py'
-      - 'tests/test_refresh_blog_cdn.py'
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -25,10 +12,10 @@ jobs:
   article-contract:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout proposed PR head
+      - name: Checkout revision
         uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -41,6 +28,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install PyYAML Pillow python-frontmatter markdown beautifulsoup4 google-api-python-client google-auth-httplib2 google-auth-oauthlib python-dotenv
+
+      - name: Verify repository layout, drafts and article image references
+        run: |
+          python scripts/check_repository.py
+          python -m unittest discover -s tests -p 'test_repository_layout.py' -v
 
       - name: Regression tests for the post contract
         run: python -m unittest discover -s tests -p 'test_blog_article_contract.py' -v
@@ -61,13 +53,13 @@ jobs:
 
       - name: Validate changed article fields, images and official conversion
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         shell: bash
         run: |
           set -euo pipefail
           mapfile -d '' posts < <(git diff --name-only --diff-filter=AM -z "$BASE_SHA"...HEAD -- _posts/)
           if (( ${#posts[@]} == 0 )); then
-            echo "No added or modified Markdown posts in this PR."
+            echo "No added or modified Markdown posts in this change."
           else
             printf 'Checking %s article(s)\n' "${#posts[@]}"
             python scripts/check_blog_article_contract.py --verify-conversion "${posts[@]}"
